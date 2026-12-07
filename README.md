@@ -2,7 +2,13 @@
 
 MechGeo formalizes and proves plane geometry problems in Lean 4. **GeoFormalizer** translates a natural-language problem into GeoIR, a geometry language, and renders it as a Lean theorem statement. **GeoProver** attempts to prove that statement. A separate repair mode can refute a flawed statement and prove a corrected version.
 
-This repository contains the code and benchmark inputs used in the AAAI submission. All three launchers default to the same two sample problems.
+The [main branch](https://github.com/MechMath/MechGeo/tree/main) contains the code and benchmark inputs for the MechGeo paper. All three launchers default to the same two sample problems.
+
+## GeoCert extension
+
+This branch adds **GeoCert**, an experimental package for searching for algebraic certificates and checking candidate geometric configurations. GeoCert is outside the scope of the MechGeo paper. The paper describes GeoProver calling Singular or SymPy to find polynomial identities and checking the resulting proofs in Lean. [MechGeo, Section 3.2.3](https://arxiv.org/html/2608.02295v1#S3.SS2.SSS3)
+
+On this branch, `lake build` also builds the GeoCert tactics. A Lean file can import `GeoCert.GeoCertTactic` to use `geo_cert` on polynomial equality goals.
 
 ## Installation
 
