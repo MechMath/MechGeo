@@ -1,13 +1,15 @@
 # MechGeo
 
-MechGeo 是 AAAI 投稿实验使用的几何自动形式化与证明工具。GeoFormalizer 将自然语言题目翻译为几何中间语言 GeoIR，再生成 Lean 4 命题。GeoProver 接收 Lean 命题，尝试证明原陈述，也提供单独的命题修复入口。三个启动脚本默认使用同一组 2 道样题。
+MechGeo formalizes and proves plane geometry problems in Lean 4. **GeoFormalizer** translates a natural-language problem into GeoIR, a geometry language, and renders it as a Lean theorem statement. **GeoProver** attempts to prove that statement. A separate repair mode can refute a flawed statement and prove a corrected version.
 
-## 安装
+This repository contains the code and benchmark inputs used in the AAAI submission. All three launchers default to the same two sample problems.
 
-以下命令在仓库根目录执行。运行实验需要 Linux、Python 3.10 或更高版本、Lean 和 Bubblewrap。Bubblewrap 需要系统允许创建用户及网络命名空间。
+## Installation
+
+Run the commands below from the repository root. The experiments require Linux, Python 3.10 or later, and Bubblewrap. The host must allow Bubblewrap to create user and network namespaces.
 
 ```bash
-# Ubuntu / Debian
+# Ubuntu or Debian
 sudo apt update
 sudo apt install -y python3 python3-venv git curl build-essential bubblewrap
 
@@ -16,12 +18,12 @@ python3 -m venv .venv
 .venv/bin/python -m pip check
 ```
 
-脚本默认使用本仓库的 `.venv/bin/python`。已有 Python 环境也可以使用，先在该环境中安装依赖，再通过 `PY=/path/to/env/bin/python` 指定解释器。
+The launchers use `.venv/bin/python` by default. To use an existing environment, install the requirements there and set `PY=/path/to/env/bin/python` when running a launcher.
 
-安装 Lean 版本管理器 elan 后，Lake 会根据仓库内的 `lean-toolchain` 选择 Lean 4.27.0，并根据 `lake-manifest.json` 获取固定版本的依赖。首次安装和下载依赖时需要联网。[elan 安装说明](https://lean-lang.org/install/manual/)
+Install the Lean toolchain manager, elan, and build the project. The first build needs internet access to fetch dependencies. The repository pins Lean 4.27.0 in `lean-toolchain` and dependency revisions in `lake-manifest.json`. [Lean installation guide](https://lean-lang.org/install/manual/)
 
 ```bash
-# 首次安装 elan 时执行
+# Install elan if needed
 curl -sSf https://elan.lean-lang.org/elan-init.sh | sh
 source "$HOME/.elan/env"
 
@@ -29,11 +31,11 @@ lake exe cache get
 lake build
 ```
 
-`lake build` 构建 `GeoTheorem`、`GeoIR` 和 `GeoCert`。几何定义、代数化策略和证书检查源码均在本仓库内。部分代数搜索策略还可使用系统提供的 `Singular` 可执行文件。
+The build includes the geometry definitions and algebraic tactics in `GeoTheorem`, the `GeoIR` language, and the certificate tools in `GeoCert`. Some algebraic search strategies can also use the `Singular` executable if it is on your `PATH`.
 
-## 先做离线检查
+## Offline checks
 
-前三条命令分别加载样题、检查输入并显示选题数量。最后一条运行回归测试，其中的 Lean 检查使用上一步编译的库。四条命令均可在未登录模型服务时运行。
+Each dry run loads its input and prints how many problems it selected. The regression suite uses the Lean libraries built above. These checks run without model credentials.
 
 ```bash
 bash scripts/run_formalizer.sh --dry-run
@@ -42,36 +44,36 @@ bash scripts/run_prover_repair.sh --dry-run
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
-## 运行一题
+## Run one problem
 
-Formalizer 启动脚本使用 Claude Code 生成命题、Codex CLI 评估忠实度。两个 Prover 启动脚本使用 Codex CLI。先安装并登录相应的命令行工具，再把下面的模型占位符替换为账号可用的模型名。安装 Python 依赖后仍需单独安装这些 CLI。[Claude Code 安装说明](https://code.claude.com/docs/en/setup) · [Codex CLI 安装说明](https://developers.openai.com/codex/cli/)
+The formalizer launcher uses Claude Code to generate statements and the Codex CLI to judge their faithfulness to the problem text. Both prover launchers use the Codex CLI. Install and sign in to the relevant CLIs, then replace the model placeholders below with names available to your account. [Claude Code setup](https://code.claude.com/docs/en/setup) · [Codex CLI setup](https://developers.openai.com/codex/cli/)
 
 ```bash
-# 形式化并用 Lean 检查命题
-MODEL='<Claude 模型名>' JUDGE='codex:<Codex 模型名>' WORKERS=1 CHECK_WORKERS=1 \
+# Generate a Lean statement and type-check it
+MODEL='<Claude model>' JUDGE='codex:<Codex model>' WORKERS=1 CHECK_WORKERS=1 \
   bash scripts/run_formalizer.sh --limit 1
 
-# 证明输入中的原命题
-MODEL='<Codex 模型名>' WORKERS=1 \
+# Prove the original statement
+MODEL='<Codex model>' WORKERS=1 \
   bash scripts/run_prover.sh --limit 1
 
-# 尝试原命题证明，必要时提交反证、修复后的命题和见证
-MODEL='<Codex 模型名>' WORKERS=1 \
+# Try the original statement, with the option to submit a verified repair
+MODEL='<Codex model>' WORKERS=1 \
   bash scripts/run_prover_repair.sh --limit 1
 ```
 
-脚本保留了实验所用的模型和预算默认值。可用 `--help` 查看各入口的参数，通过 `WORKERS` 设置并行题数。Prover 的 `TIMEOUT` 是单题代理预算（秒），`LEAN_TIMEOUT` 是单次最终 Lean 检查的超时（秒）。
+The launchers retain the model and budget defaults used in the experiments. `WORKERS` sets the number of problems processed in parallel. For the prover, `TIMEOUT` sets the agent's time budget per problem and `LEAN_TIMEOUT` sets the limit for each final Lean check, both in seconds. Run any launcher with `--help` to see its options.
 
-## 实验输入
+## Benchmark inputs
 
-| 文件 | 题数 | 用途与来源 |
+| File | Problems | Contents |
 | --- | ---: | --- |
-| [lean_proof_bench_v2_selected.json](data/lean_proof_bench_v2_selected.json) | 2 | 从原始工作表选出的样题，含题面与 Lean 陈述，供三个脚本快速试跑。 |
-| [informal_200.json](data/informal_200.json) | 200 | 投稿实验的原始自然语言输入，保留题目 ID、来源标签与题面。 |
-| [mg200_prover.json](data/mg200_prover.json) | 200 | MG200 证明实验的固定输入，从实验文件 `Geoformalizer_generated_our.json` 提取生成的 Lean 陈述，保留原顺序。 |
-| [imo14_repair.json](data/imo14_repair.json) | 14 | 从 `Geoformalizer_generated_our_IMO_unsolved14.json` 提取的 IMO 修复实验输入。 |
+| [lean_proof_bench_v2_selected.json](data/lean_proof_bench_v2_selected.json) | 2 | Sample problems selected from the original worksheet. Each has an English problem and a Lean statement for use with any launcher. |
+| [informal_200.json](data/informal_200.json) | 200 | The natural-language input to the formalization experiment, with original problem IDs and source tags. |
+| [mg200_prover.json](data/mg200_prover.json) | 200 | The generated Lean statements used as fixed input to the MG200 proving experiment, in their original order from `Geoformalizer_generated_our.json`. |
+| [imo14_repair.json](data/imo14_repair.json) | 14 | The IMO repair inputs from `Geoformalizer_generated_our_IMO_unsolved14.json`. |
 
-每条命令可先加 `--dry-run` 核对题数。去掉该参数即可按脚本配置调用模型。
+To check the size of a full benchmark, run the corresponding command below. Remove `--dry-run` to run the experiment.
 
 ```bash
 DATASET=informal200 bash scripts/run_formalizer.sh --dry-run
@@ -79,33 +81,45 @@ BENCH=data/mg200_prover.json bash scripts/run_prover.sh --dry-run
 BENCH=data/imo14_repair.json bash scripts/run_prover_repair.sh --dry-run
 ```
 
-自己的题目可用 JSON 的 `problems` 数组传入。Formalizer 也接受 JSONL，每行一题。文本字段支持 `informal`、`problem` 或 `problem_nl`。以下样例同时适用于形式化和证明入口，分别通过 `DATASET` 和 `BENCH` 指定文件路径。
+For custom inputs, put the problems in a JSON `problems` array. The formalizer also accepts JSONL with one problem per line. It reads the problem text from `informal`, `problem`, or `problem_nl`. The example below works with all three launchers. Pass the file path via `DATASET` for formalization or `BENCH` for proving.
 
 ```json
-{"problems": [{"id": "mechgeo_half_positive_example", "informal": "Prove that one half is positive.", "lean": "theorem mechgeo_half_positive_example : (1 / 2 : ℝ) > 0 := by sorry"}]}
+{
+  "problems": [
+    {
+      "id": "mechgeo_half_positive_example",
+      "informal": "Prove that one half is positive.",
+      "lean": "theorem mechgeo_half_positive_example : (1 / 2 : ℝ) > 0 := by sorry"
+    }
+  ]
+}
 ```
 
-## 如何解读结果
+## Interpreting results
 
-- **形式化。** `summary.json` 中的 `typecheck` 统计 Lean 能接受的命题。生成文件可以含有 `by sorry` 的证明占位符。查看 `samples.jsonl` 可区分生成、编译和忠实度反馈。
-- **忠实度。** 默认启用裁判时，加权项为 `0.7 × 裁判分 + 0.3 × 点名覆盖率`，脚本阈值为 `0.6`。低于 `0.3` 的裁判分会限制最终分数，结构检查另行标记退化命题。请求的裁判未返回有效结果时，样本记录 `judge_error`，汇总显示错误数，命令以非零状态退出。
-- **多项式等价。** 可选的 `--metric polyeq` 将生成陈述与参考陈述的代数约束作比较。无法提取完整约束或需要处理有序不等式时，比较器返回 `undetermined`。
-- **严格证明。** `proved` 统计原陈述通过 Lean 检查、证明无占位且公理依赖通过检查的题数。启动脚本会先移除 Lean 输入中可能带有题面或解答的注释。最终复核在禁用网络、使用临时主目录的 Bubblewrap 环境中运行。
-- **命题修复。** `proved_repaired` 要求同时通过原命题的 Lean 反证、修复后命题的证明，以及针对该命题实际参数和假设的存在性见证。`proved_total` 是 `proved` 与 `proved_repaired` 之和。只有 CAS 诊断或缺少见证的待审结果不计入该总数。修复是否忠实于自然语言原题仍需另行评估。
+- **Statement type-checking.** The `typecheck` section of `summary.json` reports how many generated statements Lean accepted. A statement can pass with a `by sorry` proof placeholder. Inspect `samples.jsonl` for generation and faithfulness results and `typecheck.jsonl` for Lean outcomes.
+- **Faithfulness.** The default score is `0.7 × judge score + 0.3 × point-name coverage`. Coverage is the fraction of point names in the formalization that also appear in the problem text. The launcher uses a threshold of `0.6`. A judge score below `0.3` caps the combined score at `0.3`. Structural checks also flag degenerate statements. If the requested judge returns no valid verdict, the launcher records `judge_error`, reports the error count in the summary, and exits with a nonzero status.
+- **Polynomial equivalence.** The optional `--metric polyeq` compares the algebraic constraints of a generated statement with those of a reference statement. It returns `undetermined` when extraction is incomplete or the comparison requires order inequalities.
+- **Strict proofs.** `proved` counts original statements whose proofs pass Lean's checks, contain no proof placeholders, and use only allowed axioms. The prover strips comments from the input before showing it to the agent, since comments can contain the informal problem or a solution. The final verifier runs in Bubblewrap with networking disabled and a temporary home directory.
+- **Statement repair.** For a repair to count toward `proved_repaired`, Lean must verify a refutation of the original statement, a proof of the repaired statement, and a witness that its hypotheses can all hold for a single choice of parameters. `proved_total` is the sum of `proved` and `proved_repaired`. Cases supported only by a computer algebra diagnostic or missing a witness are excluded from that total. Whether a repair captures the original problem still requires a separate assessment.
 
-仓库保留了证明实验当时使用的 Lean 输入。当前 Formalizer 修正了数值字面量的实数类型和忠实度计分，重新生成的命题及新验证器的统计可能与投稿记录不同。比较两次运行时，请同时记录输入文件、模型、预算和代码版本。
+The prover benchmarks preserve the Lean statements used in the submission. This release corrects how the formalizer types real-number literals and scores faithfulness. Regenerating statements or rerunning verification can therefore give different results from the submission. When comparing runs, record the input file, model, time budget, and code revision.
 
-## 输出与续跑
+## Outputs and resuming runs
 
-每次启动会在 `results/` 下创建独立的运行目录，并打印路径。要续跑一次实验，用 `OUT` 指向它，沿用相同的选题和实验参数。例如，两次执行以下命令将复用同一份可恢复的结果。
+By default, each run creates a new directory under `results/` and prints its path. To resume a run, set `OUT` to that directory and repeat the original command with the same problem selection and settings. For example, running the following command twice reuses the saved result.
 
 ```bash
 OUT=results/mg200-one BENCH=data/mg200_prover.json WORKERS=1 \
-  MODEL='<Codex 模型名>' bash scripts/run_prover.sh --limit 1
+  MODEL='<Codex model>' bash scripts/run_prover.sh --limit 1
 ```
 
-`run-config.json` 记录配置及输入指纹。模型、选题或相关参数改变时请指定新的输出目录。一个目录同时允许一个运行进程。Prover 将逐题状态写入运行目录的 `results/`，证明工作文件写入 `work/`，汇总写入 `summary.json`。代理登录状态与可恢复会话保存在用户私有目录 `~/.mechgeo/sessions/`。
+Each run directory contains a `run-config.json` with the settings and an input fingerprint. Use a new directory when you change the model, problem selection, or other settings that affect the results. Only one process can use a run directory at a time.
 
-## 许可证与数据来源
+The prover writes per-problem results to `results/` within the run directory, Lean work files to `work/`, and aggregate results to `summary.json`. It stores agent credentials and resumable sessions in the user's private `~/.mechgeo/sessions/` directory.
 
-MechGeo 的自有代码采用 [Apache License 2.0](LICENSE)。`data/` 中的题面及第三方材料沿用各自来源的授权条件。实验记录的 200 道题来自 PriminaryBench（22）、IMOBench（43）、LeanGeoBench_GeoTheorem（77）和 OmniGeometry（58）。源文件保留了来源标签，复用或再分发题目时需核对相应来源的许可及署名要求。Lean、Mathlib、DSLean 和其他依赖适用各自的许可证。
+## License and data sources
+
+MechGeo's own code is licensed under the [Apache License 2.0](LICENSE). Problem statements and other third-party material in `data/` remain subject to their respective source licenses.
+
+The 200-problem benchmark includes 22 problems tagged `PriminaryBench`, 43 tagged `IMOBench`, 77 tagged `LeanGeoBench_GeoTheorem`, and 58 tagged `OmniGeometry`. The data files preserve the source tags. Check the relevant source's license and attribution requirements before reusing or redistributing its problems. Lean, Mathlib, DSLean, and other dependencies have their own licenses.
