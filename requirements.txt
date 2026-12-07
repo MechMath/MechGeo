@@ -1,0 +1,5 @@
+anthropic>=0.69
+lark>=1.1
+openai>=1.40
+sympy>=1.12
+tqdm>=4.66
