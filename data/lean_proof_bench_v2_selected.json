@@ -1,0 +1,34 @@
+{
+  "_meta": {
+    "source": "lean_proof_bench_v2.xlsx",
+    "selection": [
+      "PB-Advanced-010",
+      "PB-Basic-028"
+    ],
+    "count": 2
+  },
+  "problems": [
+    {
+      "id": "PB-Basic-028",
+      "theorem_name": "PBBasic028",
+      "lean": "import Mathlib\n\n/-\nIn $\\triangle ABC$ the altitudes $BE$ and $CF$ intersect at $H$. A circle $(W)$ is\nexternally tangent to the Euler circle $(E)$ of $\\triangle ABC$ and also tangent\nto the sides $AB$ and $AC$ at $X$ and $Y$, respectively, with\n$(W)$ being closer to $A$ than the Euler circle. Let $I'$ be the\nincenter of $\\triangle AEF$. Prove that $AXI'Y$ is a rhombus.\n-/\nopen Real Affine Simplex EuclideanGeometry\nlocal notation \"ℝ²\" => EuclideanSpace ℝ (Fin 2)\n\ntheorem PBBasic028\n    (A B C : ℝ²) (tri : AffineIndependent ℝ ![A, B, C])\n    (ω : Sphere ℝ²) -- ω is the 9-point (Euler) circle\n    (hω : midpoint ℝ A B ∈ ω ∧ midpoint ℝ B C ∈ ω ∧ midpoint ℝ C A ∈ ω)\n    (W : Sphere ℝ²) (X Y : ℝ²) -- W is a circle that\n    (hX : W.IsTangentAt X (affineSpan ℝ {A, B}) ∧ SameRay ℝ (B -ᵥ A) (X -ᵥ A)) -- is tangent to AB at X\n    (hY : W.IsTangentAt Y (affineSpan ℝ {A, C}) ∧ SameRay ℝ (C -ᵥ A) (Y -ᵥ A)) -- is tangent to AC at Y\n    (tangent : W.IsExtTangent ω) -- is externally tangent to the 9-point circle\n    (closer : dist A W.center < dist A ω.center) : -- and is closer to A than ω\n    let E := altitudeFoot ⟨![A, B, C], tri⟩ 1 -- E is the foot from B\n    let F := altitudeFoot ⟨![A, B, C], tri⟩ 2 -- F is the foot from C\n    let H := Triangle.orthocenter ⟨![A, B, C], tri⟩ -- H is the orthocenter\n    ∀ tri2 : AffineIndependent ℝ ![A, E, F], -- aux assumption to take the incenter\n    let I' := incenter ⟨![A, E, F], tri2⟩ -- I' is the incenter of AEF\n    -- then all `dist A X`, `dist X I'`, `dist I' Y`, `dist Y A` are equal\n    List.Pairwise (· = ·) [dist A X, dist X I', dist I' Y, dist Y A] := by sorry",
+      "problem": "In $\\triangle ABC$ the altitudes $BE$ and $CF$ intersect at $H$. A circle $(W)$ is\n externally tangent to the Euler circle $(E)$ of $\\triangle ABC$ and also tangent\n to the sides $AB$ and $AC$ at $X$ and $Y$, respectively, with\n $(W)$ being closer to $A$ than the Euler circle. Let $I'$ be the\n incenter of $\\triangle AEF$. Prove that $AXI'Y$ is a rhombus.",
+      "category": "Geometry",
+      "level": "IMO-medium",
+      "short_answer": " ",
+      "source": "Novel Problem",
+      "tag": "Basic"
+    },
+    {
+      "id": "PB-Advanced-010",
+      "theorem_name": "PBAdvanced010",
+      "lean": "import Mathlib\n\n/-\nLet $O$ and $G$ be the circumcenter and centroid of a non-isosceles triangle $ABC$, respectively. Let $H$ be the foot of the perpendicular from $A$ to $BC$, and let $M$ be the midpoint of $BC$. For a point $X$ on the line $OG$, let the line $BX$ intersect $AC$ at $P$, and let the line $CX$ intersect $AB$ at $Q$. Let $H_1$ be the foot of the perpendicular from $P$ to the line $AB$, and let $K$ be the reflection of $A$ about $H_1$. Let $T$ be the intersection of the circumcircle of triangle $KPQ$ and the circumcircle of triangle $PHM$. Prove that as $X$ moves along the line $OG$, $T$ moves along a fixed circle.\n-/\nopen Affine.Simplex EuclideanGeometry\nlocal notation \"ℝ²\" => EuclideanSpace ℝ (Fin 2)\n\ntheorem PBAdvanced010\n    -- a triangle ABC\n    (A B C : ℝ²) (tri : AffineIndependent ℝ ![A, B, C])\n    -- ABC is non-isosceles\n    (n_isosceles : [dist A B, dist A C, dist B C].Nodup )\n    (O : ℝ²) (hO : O = circumcenter ⟨![A, B, C], tri⟩) -- O is the circumcenter\n    (G : ℝ²) (hG : G = Finset.centroid ℝ .univ ![A, B, C]) -- G is the centroid\n    (H : ℝ²) (hH : H = altitudeFoot ⟨![A, B, C], tri⟩ 0) -- H is the foot from A\n    (M : ℝ²) (hM : M = midpoint ℝ B C) : -- $M$ is the midpoint of $B C$\n    -- There is a sphere ω independent of the point `X`\n    ∃ ω : Sphere ℝ²,\n    -- For a point $X$ on the line $OG$,\n    ∀ (X : ℝ²) (hX : Collinear ℝ {X, O, G} ∧ X ∉ (affineSpan ℝ {A, B} : Set ℝ²) ∪ (affineSpan ℝ {A, C} : Set ℝ²) ∪ (affineSpan ℝ {B, C} : Set ℝ²))\n    -- let the line $BX$ intersect $AC$ at $P$,\n    (P : ℝ²) (hP : Collinear ℝ {P, B, X} ∧ Collinear ℝ {P, A, C})\n    -- let the line $CX$ intersect $AB$ at $Q$.\n    (Q : ℝ²) (hQ : Collinear ℝ {Q, C, X} ∧ Collinear ℝ {Q, A, B})\n    -- Let $H_1$ be the foot of the perpendicular from $P$ to the line $AB$,\n    (H₁ : ℝ²) (hH₁ : H₁ = orthogonalProjection (affineSpan ℝ {A, B}) P)\n    -- let $K$ be the reflection of $A$ about $H_1$.\n    (K : ℝ²) (hK : K = reflection (affineSpan ℝ {H₁}) A)\n    -- Let $T$ be the intersection of the circumcircle of triangle $KPQ$ and the circumcircle of triangle $PHM$.\n    (T : ℝ²) (hT : T ≠ P ∧ Cospherical {T, K, P, Q} ∧ Cospherical {T, P, H, M}),\n    -- Prove that as $X$ moves along the line $OG$, $T$ moves along a fixed circle.\n    T ∈ ω := by sorry",
+      "problem": "Let $O$ and $G$ be the circumcenter and centroid of a non-isosceles triangle $ABC$, respectively. Let $H$ be the foot of the perpendicular from $A$ to $BC$, and let $M$ be the midpoint of $BC$. For a point $X$ on the line $OG$, let the line $BX$ intersect $AC$ at $P$, and let the line $CX$ intersect $AB$ at $Q$. Let $H_1$ be the foot of the perpendicular from $P$ to the line $AB$, and let $K$ be the reflection of $A$ about $H_1$. Let $T$ be the intersection of the circumcircle of triangle $KPQ$ and the circumcircle of triangle $PHM$. Prove that as $X$ moves along the line $OG$, $T$ moves along a fixed circle.",
+      "category": "Geometry",
+      "level": "IMO-medium",
+      "short_answer": " ",
+      "source": "Novel Problem",
+      "tag": "Advanced"
+    }
+  ]
+}

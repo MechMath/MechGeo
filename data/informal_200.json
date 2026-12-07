@@ -1,0 +1,1276 @@
+{
+  "_meta": {
+    "description": "informal dataset",
+    "count": 200,
+    "count_by_tag": {
+      "PriminaryBench": 22,
+      "IMOBench": 43,
+      "LeanGeoBench_GeoTheorem": 77,
+      "OmniGeometry": 58
+    },
+    "sources": {
+      "merged_bench_142": "Data/merged_bench.json",
+      "omni_geometry_58": "Data/omni_geometry_58.json"
+    }
+  },
+  "problems": [
+    {
+      "id": "PriminaryBench/Altitudes",
+      "tag": "PriminaryBench",
+      "subcategory": "",
+      "informal": "In triangle ABC, A1, B1, C1 are the feet of the three altitudes (A1 lies on BC with AA1 ⊥ BC, etc.). If H lies on both altitudes AA1 and BB1, then H also lies on the third altitude CC1, i.e. the three altitudes of a triangle are concurrent (the orthocenter exists)."
+    },
+    {
+      "id": "PriminaryBench/Bisections",
+      "tag": "PriminaryBench",
+      "subcategory": "",
+      "informal": "In triangle ABC, A1, B1, C1 are the midpoints of BC, AC, AB respectively. If H lies on both the perpendicular bisector of BC (HA1 ⊥ BC) and the perpendicular bisector of AC (HB1 ⊥ AC), then H also lies on the perpendicular bisector of AB, i.e. the three perpendicular bisectors are concurrent (the circumcenter exists)."
+    },
+    {
+      "id": "PriminaryBench/Bisectors",
+      "tag": "PriminaryBench",
+      "subcategory": "",
+      "informal": "If point M is equidistant from line CA and line AB, and equidistant from line AB and line BC, then M is equidistant from line BC and line CA. This expresses that the angle bisectors of a triangle (loci of points equidistant from the sides) meet at a single point (the incenter exists)."
+    },
+    {
+      "id": "PriminaryBench/Butterfly",
+      "tag": "PriminaryBench",
+      "subcategory": "",
+      "informal": "Butterfly theorem: A, B, C, D lie on a circle centered at O. Through the midpoint E of a chord, two chords AC and BD are drawn; the lines AD and BC meet the chord through E (perpendicular to the diameter) at F and G respectively. Then E is the midpoint of FG. Coordinates are normalized so that E=(0,0), O lies on the x-axis, and F, G lie on the y-axis (Fx=Gx=0)."
+    },
+    {
+      "id": "PriminaryBench/Ceva",
+      "tag": "PriminaryBench",
+      "subcategory": "",
+      "informal": "Ceva's theorem (squared-length form): in triangle ABC, three cevians through a common point M meet the opposite sides at D (on BC), E (on AC), F (on AB). Then DB²·EC²·FA² = DC²·EA²·FB². Coordinates are normalized so that M=(0,0), A.y=0, D.y=0."
+    },
+    {
+      "id": "PriminaryBench/Chords",
+      "tag": "PriminaryBench",
+      "subcategory": "",
+      "informal": "A, B, C, D lie on a circle centered at O, and two chords AB and CD meet at M. Then the dot products with respect to the two chords are equal: vec(MA)·vec(MB) = vec(MC)·vec(MD) (the intersecting-chords theorem in dot-product form)."
+    },
+    {
+      "id": "PriminaryBench/Desargues",
+      "tag": "PriminaryBench",
+      "subcategory": "",
+      "informal": "Desargues' theorem: two triangles ABC and A1B1C1 are perspective from a point S (i.e. lines A-S-A1, B-S-B1, C-S-C1 are concurrent at S). The intersection points of corresponding sides P=(B1C1∩BC), Q=(A1C1∩AC), R=(A1B1∩AB) are collinear. Normalized so that S=(0,0), A.y=0."
+    },
+    {
+      "id": "PriminaryBench/Euler_circle",
+      "tag": "PriminaryBench",
+      "subcategory": "",
+      "informal": "Nine-point circle theorem: in triangle ABC, C1, A1, B1 are the midpoints of the sides and A2, B2, C2 are the feet of the three altitudes. If point O is equidistant from A1, B1, C1, then O is also equidistant from A2, B2, C2, i.e. the three side-midpoints and the three altitude feet are concyclic (the nine-point circle)."
+    },
+    {
+      "id": "PriminaryBench/Feuerbach",
+      "tag": "PriminaryBench",
+      "subcategory": "",
+      "informal": "Feuerbach's theorem: the nine-point circle of triangle ABC (center O, radius r, passing through the side-midpoints A1, B1, C1) is tangent to the incircle (center O2, radius r2, with A2, B2, C2 the contact points on the three sides), i.e. the distance between the centers equals the sum or difference of the radii: OO2² = (r+r2)² or (r-r2)². Normalized so that A=(0,0), B=(1,0)."
+    },
+    {
+      "id": "PriminaryBench/Isoceles",
+      "tag": "PriminaryBench",
+      "subcategory": "",
+      "informal": "Isosceles triangle property: if AB = AC, then the (squared) distance from point A to line BC is equal under both representations. The hypothesis lengthEq A B A C states the isosceles condition."
+    },
+    {
+      "id": "PriminaryBench/Medians",
+      "tag": "PriminaryBench",
+      "subcategory": "",
+      "informal": "The three medians of triangle ABC are concurrent (the centroid exists): A1, B1, C1 are the midpoints of the sides; if H lies on both medians AA1 and BB1, then H also lies on median CC1."
+    },
+    {
+      "id": "PriminaryBench/Minh",
+      "tag": "PriminaryBench",
+      "subcategory": "",
+      "informal": "Configuration of a cyclic quadrilateral with perpendicular diagonals: A, B, C, D lie on a circle centered at O, the diagonals AC ⊥ BD meet at E; H is the foot of the perpendicular from E to AB (EH ⊥ AB, H on AB); I is the midpoint of CD. Then H, E, I are collinear. Normalized so that A=(0,0), O.y=0."
+    },
+    {
+      "id": "PriminaryBench/Morley",
+      "tag": "PriminaryBench",
+      "subcategory": "",
+      "informal": "Morley's theorem: the two trisectors of each interior angle of triangle ABC (trisection is expressed by equality of cos_angle between adjacent angles) meet pairwise to form an inner triangle A3B3C3, which is equilateral (the conclusion states the equal sides A3B3 = A3C3). Normalized so that A=(0,0), B.y=0."
+    },
+    {
+      "id": "PriminaryBench/Pappus",
+      "tag": "PriminaryBench",
+      "subcategory": "",
+      "informal": "Pappus's theorem: A, B, C are collinear (normalized onto the x-axis) and A1, B1, C1 are collinear (h5); the intersection points P=(AB1∩A1B), Q=(AC1∩A1C), S=(BC1∩B1C) are collinear. Normalized so that A=(0,0), B.y=0, C.y=0."
+    },
+    {
+      "id": "PriminaryBench/Pascal_circle",
+      "tag": "PriminaryBench",
+      "subcategory": "",
+      "informal": "Pascal's theorem (hexagon inscribed in a circle): A, B, C, D, E, F lie on a circle centered at O, and the three pairs of opposite-side intersections P=(DF∩AB), Q=(FE∩BC), S=(AE∩CD) are collinear (the Pascal line). Normalized so that O=(0,0), A=(1,0)."
+    },
+    {
+      "id": "PriminaryBench/Pascal_circle2",
+      "tag": "PriminaryBench",
+      "subcategory": "",
+      "informal": "Pascal's theorem (hexagon inscribed in a circle, different ordering/normalization): A, B, C, D, E, F lie on a circle centered at O, and the opposite-side intersections P=(DE∩…), Q=(BC∩EF), S=(CD∩FA) are collinear. Normalized so that A=(0,0), B.y=0, P.y=0."
+    },
+    {
+      "id": "PriminaryBench/Ptolemy95",
+      "tag": "PriminaryBench",
+      "subcategory": "",
+      "informal": "Ptolemy's theorem: A, B, C, D lie on a circle centered at O; let ab, cd, ad, bc denote the lengths of the chords AB, CD, AD, BC (their squares equal the corresponding dist_sq). Then AC²·BD² = (ab·cd + ad·bc)² or (ab·cd - ad·bc)², i.e. the product of the diagonals equals the sum/difference of the products of opposite sides. Normalized so that O=(0,0), A.x=0."
+    },
+    {
+      "id": "PriminaryBench/Pythagore",
+      "tag": "PriminaryBench",
+      "subcategory": "",
+      "informal": "Pythagorean theorem: if the triangle has a right angle at A (AB ⊥ AC), then AC² + AB² = BC²."
+    },
+    {
+      "id": "PriminaryBench/Segments_of_chords",
+      "tag": "PriminaryBench",
+      "subcategory": "",
+      "informal": "Intersecting-chords theorem (squared-length / power-of-a-point form): A, B, C, D lie on a circle centered at O, two chords AB and CD meet at M, and AB is not parallel to CD; then MA²·MB² = MC²·MD²."
+    },
+    {
+      "id": "PriminaryBench/Simson",
+      "tag": "PriminaryBench",
+      "subcategory": "",
+      "informal": "Simson's theorem: A, B, C, D lie on a circle centered at O (D on the circumcircle of triangle ABC), and E, F, G are the feet of the perpendiculars from D to lines BC, AC, AB respectively. Then E, F, G are collinear (the Simson line). Normalized so that O=(0,0), A.x=0."
+    },
+    {
+      "id": "PriminaryBench/Thales",
+      "tag": "PriminaryBench",
+      "subcategory": "",
+      "informal": "Thales' (intercept) theorem: O, A, C are collinear, O, B, D are collinear, and AB ∥ CD; then OB²·OC² = OD²·OA² and OB²·CD² = OD²·AB² (the squared form of the corresponding proportional segments)."
+    },
+    {
+      "id": "PriminaryBench/Threepoints",
+      "tag": "PriminaryBench",
+      "subcategory": "",
+      "informal": "Euler line: H1 is the circumcenter (on the perpendicular bisectors of BC and AC: A1, B1 are midpoints with H1A1 ⊥ BC, H1B1 ⊥ AC), H2 is the centroid (on the medians AA1, BB1), A2, B2 are altitude feet, and H3 lies on the medians AA1, BB1. The conclusion is that H1, H2, H3 are collinear (the circumcenter, centroid, and orthocenter lie on the Euler line)."
+    },
+    {
+      "id": "IMOBench/IMO_2000_p1",
+      "tag": "IMOBench",
+      "subcategory": "",
+      "informal": "Two circles $G_1$ and $G_2$ intersect at two points $M$ and $N$. Let $AB$ be the line tangent to these circles at $A$ and $B$, respectively, so that $M$ lies closer to $AB$ than $N$. Let $CD$ be the line parallel to $AB$ and passing through the point $M$, with $C$ on $G_1$ and $D$ on $G_2$. Lines $AC$ and $BD$ meet at $E$; lines $AN$ and $CM$ meet at $P$; lines $BN$ and $MD$ meet at $Q$. Show that $EP = EQ$."
+    },
+    {
+      "id": "IMOBench/IMO_2000_p6",
+      "tag": "IMOBench",
+      "subcategory": "",
+      "informal": "$A_1A_2A_3$ is an acute-angled triangle. The foot of the altitude from $A_i$ is $K_i$ and the incircle touches the side opposite $A_i$ at $L_i$. The line $K_1K_2$ if reflected in the line $L_1L_2$. Similarly, the line $K_2K_3$ is reflected in $L_2L_3$ and $K_3K_1$ is reflected in $L_3L_1$. Show that the three new lines form a triangle with vertices on the incircle."
+    },
+    {
+      "id": "IMOBench/IMO_2001_p1",
+      "tag": "IMOBench",
+      "subcategory": "",
+      "informal": "Let $ABC$ be an acute-angled triangle with circumcentre $O$. Let $P$ on $BC$ be the foot of the altitude from $A$. Suppose that $\\angle BCA \\geq \\angle ABC + 30^{\\circ}$. Prove that $\\angle CAB+\\angle COP < 90^{\\circ}$."
+    },
+    {
+      "id": "IMOBench/IMO_2001_p5",
+      "tag": "IMOBench",
+      "subcategory": "",
+      "informal": "In a triangle $ABC$, let $AP$ bisect $\\angle BAC$, with $P$ on $BC$, and let $BQ$ bisect $\\angle ABC$, with $Q$ on $AC$. It is known that $\\angle BAC = 60^{\\circ}$, and that $AB + BP = AQ + QB$. What are the possible angles of the triangle $ABC$?"
+    },
+    {
+      "id": "IMOBench/IMO_2002_p2",
+      "tag": "IMOBench",
+      "subcategory": "",
+      "informal": "$BC$ is a diameter of a circle center $O$. $A$ is any point on the circle with $\\angle AOC > 60^{\\circ}$. $EF$ is the chord which is the perpendicular bisector of $AO$. $D$ is the midpoint of the minor arc $AB$. The line through $O$ parallel to $AD$ meets $AC$ at $J$. Show that $J$ is the incenter of triangle $CEF$."
+    },
+    {
+      "id": "IMOBench/IMO_2003_p3",
+      "tag": "IMOBench",
+      "subcategory": "",
+      "informal": "A convex hexagon has the property that for any pair of opposite sides the distance between their midpoints is $\\sqrt{3}/2$ times the sum of their lengths Show that all the hexagon’s angles are equal."
+    },
+    {
+      "id": "IMOBench/IMO_2003_p4",
+      "tag": "IMOBench",
+      "subcategory": "",
+      "informal": "$ABCD$ is cyclic. The feet of the perpendicular from $D$ to the lines $AB, BC, CA$ are $P, Q, R$ respectively. Show that the angle bisectors of $ABC$ and $CDA$ meet on the line $AC$ iff $RP = RQ$."
+    },
+    {
+      "id": "IMOBench/IMO_2004_p1",
+      "tag": "IMOBench",
+      "subcategory": "",
+      "informal": "Let $ABC$ be an acute-angled triangle with $AB \\neq AC$. The circle with diameter $BC$ intersects the sides $AB$ and $AC$ at $M$ and $N$ respectively. Denote by $O$ the midpoint of the side $BC$. The bisectors of the angles $\\angle BAC$ and $\\angle MON$ intersect at $R$. Prove that the circumcircles of the triangles $BMR$ and $CNR$ have a common point lying on the side $BC$."
+    },
+    {
+      "id": "IMOBench/IMO_2004_p5",
+      "tag": "IMOBench",
+      "subcategory": "",
+      "informal": "In a convex quadrilateral $ABCD$ the diagonal $BD$ does not bisect the angles $ABC$ and $CDA$. The point $P$ lies inside $ABCD$ and satisfies $\\angle PBC = \\angle DBA$ and $\\angle PDC = \\angle BDA$. Prove that $ABCD$ is a cyclic quadrilateral if and only if $AP = CP$."
+    },
+    {
+      "id": "IMOBench/IMO_2005_p1",
+      "tag": "IMOBench",
+      "subcategory": "",
+      "informal": "Six points are chosen on the sides of an equilateral triangle, $ABC$: $A1, A2$ on $BC$, $B1, B2$ on $CA$ and $C1, C2$ on $AB$, such that they are the vertices of a convex hexagon $A1A2B1B2C1C2$ with equal side lengths. Prove that the lines $A1B2$, $B1C2$ and $C1A2$ are concurrent."
+    },
+    {
+      "id": "IMOBench/IMO_2005_p5",
+      "tag": "IMOBench",
+      "subcategory": "",
+      "informal": "Let $ABCD$ be a fixed convex quadrilateral with $BC = DA$ and $BC$ not parallel with $DA$. Let two variable points $E$ and $F$ lie of the sides $BC$ and $DA$, respectively and satisfy $BE = DF$. The lines $AC$ and $BD$ meet at $P$, the lines $BD$ and $EF$ meet at $Q$, the lines $EF$ and $AC$ meet at $R$. Prove that the circumcircles of the triangles $PQR$, as $E$ and $F$ vary, have a common point other than $P$."
+    },
+    {
+      "id": "IMOBench/IMO_2006_p1",
+      "tag": "IMOBench",
+      "subcategory": "",
+      "informal": "Let $ABC$ be a triangle with incentre $I$. A point $P$ in the interior of the triangle satisfies $\\angle PBA + \\angle PCA = \\angle PBC + \\angle PCB$. Show that $AP ≥ AI$, and that equality holds if and only if $P = I$."
+    },
+    {
+      "id": "IMOBench/IMO_2007_p2",
+      "tag": "IMOBench",
+      "subcategory": "",
+      "informal": "Consider five points A, B, C, D and E such that ABCD is a parallelogram and BCED is a cyclic quadrilateral. Let l be a line passing through A. Suppose that l intersects the interior of the segment DC at F and intersects line BC at G. Suppose also that EF = EG = EC. Prove that ` is the bisector of angle DAB."
+    },
+    {
+      "id": "IMOBench/IMO_2007_p4",
+      "tag": "IMOBench",
+      "subcategory": "",
+      "informal": "In triangle ABC the bisector of angle BCA intersects the circumcircle again at R, the perpendicular bisector of BC at P, and the perpendicular bisector of AC at Q. The midpoint of BC is K and the midpoint of AC is L. Prove that the triangles RPK and RQL have the same area."
+    },
+    {
+      "id": "IMOBench/IMO_2008_p1",
+      "tag": "IMOBench",
+      "subcategory": "",
+      "informal": "An acute-angled triangle ABC has orthocentre H. The circle passing through H with centre the midpoint of BC intersects the line BC at A1 and A2. Similarly, the circle passing through H with centre the midpoint of CA intersects the line CA at B1 and B2, and the circle passing through H with centre the midpoint of AB intersects the line AB at C1 and C2. Show that A1, A2, B1, B2, C1, C2 lie on a circle."
+    },
+    {
+      "id": "IMOBench/IMO_2008_p6",
+      "tag": "IMOBench",
+      "subcategory": "",
+      "informal": "Let ABCD be a convex quadrilateral with |BA| 6= |BC|. Denote the incircles of triangles ABC and ADC by ω1 and ω2 respectively. Suppose that there exists a circle ω tangent to the ray BA beyond A and to the ray BC beyond C, which is also tangent to the lines AD and CD. Prove that the common external tangents of ω1 and ω2 intersect on ω."
+    },
+    {
+      "id": "IMOBench/IMO_2009_p2",
+      "tag": "IMOBench",
+      "subcategory": "",
+      "informal": "Let ABC be a triangle with circumcentre O. The points P and Q are interior points of the sides CA and AB, respectively. Let K, L and M be the midpoints of the segments BP, CQ and P Q, respectively, and let Γ be the circle passing through K, L and M. Suppose that the line P Q is tangent to the circle Γ. Prove that OP = OQ."
+    },
+    {
+      "id": "IMOBench/IMO_2009_p4",
+      "tag": "IMOBench",
+      "subcategory": "",
+      "informal": "Let ABC be a triangle with AB = AC. The angle bisectors of ∠CAB and ∠ABC meet the sides BC and CA at D and E, respectively. Let K be the incentre of triangle ADC. Suppose that ∠BEK = 45◦. Find all possible values of ∠CAB."
+    },
+    {
+      "id": "IMOBench/IMO_2010_p2",
+      "tag": "IMOBench",
+      "subcategory": "",
+      "informal": "Let I be the incentre of triangle ABC and let Γ be its circumcircle. Let the line AI intersect Γ again at D. Let E be a point on the arc BDC ˙ and F a point on the side BC such that ∠BAF = ∠CAE < 1/2 ∠BAC. Finally, let G be the midpoint of the segment IF. Prove that the lines DG and EI intersect on Γ."
+    },
+    {
+      "id": "IMOBench/IMO_2010_p4",
+      "tag": "IMOBench",
+      "subcategory": "",
+      "informal": "Let P be a point inside the triangle ABC. The lines AP, BP and CP intersect the circumcircle Γ of triangle ABC again at the points K, L and M respectively. The tangent to Γ at C intersects the line AB at S. Suppose that SC = SP. Prove that MK = ML."
+    },
+    {
+      "id": "IMOBench/IMO_2011_p6",
+      "tag": "IMOBench",
+      "subcategory": "",
+      "informal": "Let ABC be an acute triangle with circumcircle Γ. Let l be a tangent line to Γ, and let la, lb and lc be the lines obtained by reflecting l in the lines BC, CA and AB, respectively. Show that the circumcircle of the triangle determined by the lines la, lb and lc is tangent to the circle Γ."
+    },
+    {
+      "id": "IMOBench/IMO_2012_p1",
+      "tag": "IMOBench",
+      "subcategory": "",
+      "informal": "Given triangle ABC the point J is the centre of the excircle opposite the vertex A. This excircle is tangent to the side BC at M, and to the lines AB and AC at K and L, respectively. The lines LM and BJ meet at F, and the lines KM and CJ meet at G. Let S be the point of intersection of the lines AF and BC, and let T be the point of intersection of the lines AG and BC. Prove that M is the midpoint of ST."
+    },
+    {
+      "id": "IMOBench/IMO_2012_p5",
+      "tag": "IMOBench",
+      "subcategory": "",
+      "informal": "Let ABC be a triangle with ∠BCA = 90◦, and let D be the foot of the altitude from C. Let X be a point in the interior of the segment CD. Let K be the point on the segment AX such that BK = BC. Similarly, let L be the point on the segment BX such that AL = AC. Let M be the point of intersection of AL and BK. Show that MK = ML."
+    },
+    {
+      "id": "IMOBench/IMO_2013_p3",
+      "tag": "IMOBench",
+      "subcategory": "",
+      "informal": "Let the excircle of triangle ABC opposite the vertex A be tangent to the side BC at the point A1. Define the points B1 on CA and C1 on AB analogously, using the excircles opposite B and C, respectively. Suppose that the circumcentre of triangle A1B1C1 lies on the circumcircle of triangle ABC. Prove that triangle ABC is right-angled. The excircle of triangle ABC opposite the vertex A is the circle that is tangent to the line segment BC, to the ray AB beyond B, and to the ray AC beyond C. The excircles opposite B and C are similarly defined."
+    },
+    {
+      "id": "IMOBench/IMO_2013_p4",
+      "tag": "IMOBench",
+      "subcategory": "",
+      "informal": "Let ABC be an acute-angled triangle with orthocentre H, and let W be a point on the side BC, lying strictly between B and C. The points M and N are the feet of the altitudes from B and C, respectively. Denote by ω1 the circumcircle of BW N, and let X be the point on ω1 such that W X is a diameter of ω1. Analogously, denote by ω2 the circumcircle of CWM, and let Y be the point on ω2 such that W Y is a diameter of ω2. Prove that X, Y and H are collinear."
+    },
+    {
+      "id": "IMOBench/IMO_2014_p3",
+      "tag": "IMOBench",
+      "subcategory": "",
+      "informal": "Convex quadrilateral ABCD has ∠ABC = ∠CDA = 90◦. Point H is the foot of the perpendicular from A to BD. Points S and T lie on sides AB and AD, respectively, such that H lies inside triangle SCT and ∠CHS − ∠CSB = 90◦ , ∠THC − ∠DTC = 90◦. Prove that line BD is tangent to the circumcircle of triangle TSH."
+    },
+    {
+      "id": "IMOBench/IMO_2014_p4",
+      "tag": "IMOBench",
+      "subcategory": "",
+      "informal": "Points P and Q lie on side BC of acute-angled triangle ABC so that ∠P AB = ∠BCA and ∠CAQ = ∠ABC. Points M and N lie on lines AP and AQ, respectively, such that P is the midpoint of AM, and Q is the midpoint of AN. Prove that lines BM and CN intersect on the circumcircle of triangle ABC."
+    },
+    {
+      "id": "IMOBench/IMO_2015_p3",
+      "tag": "IMOBench",
+      "subcategory": "",
+      "informal": "Let ABC be an acute triangle with AB>AC. Let Γ be its circumcircle, H its orthocentre, and F the foot of the altitude from A. Let M be the midpoint of BC. Let Q be the point on Γ such that ∠HQA=90∘, and let K be the point on Γ such that ∠HKQ=90∘. Assume that the points A,B,C,K and Q are all different, and lie on Γ in this order. Prove that the circumcircles of triangles KQH and FKM are tangent to each other."
+    },
+    {
+      "id": "IMOBench/IMO_2015_p4",
+      "tag": "IMOBench",
+      "subcategory": "",
+      "informal": "Triangle $ABC$ has circumcircle $\\Omega$ and circumcenter $O$. A circle $\\Gamma$ with center $A$ intersects the segment $BC$ at points $D$ and $E$, such that $B$, $D$, $E$, and $C$ are all different and lie on line $BC$ in this order. Let $F$ and $G$ be the points of intersection of $\\Gamma$ and $\\Omega$, such that $A$, $F$, $B$, $C$, and $G$ lie on $\\Omega$ in this order. Let $K$ be the second point of intersection of the circumcircle of Triangle $BDF$ and the segment $AB$. Let $L$ be the second point of intersection of the circumcircle of Triangle $CGE$ and the segment $CA$. Suppose that the lines $FK$ and $GL$ are different and intersect at the point $X$. Prove that $X$ lies on the line $AO$."
+    },
+    {
+      "id": "IMOBench/IMO_2016_p1",
+      "tag": "IMOBench",
+      "subcategory": "",
+      "informal": "Triangle $BCF$ has a right angle at $B$. Let $A$ be the point on line $CF$ such that $FA=FB$ and $F$ lies between $A$ and $C$. Point $D$ is chosen so that $DA=DC$ and $AC$ is the bisector of $\\angle{DAB}$. Point $E$ is chosen so that $EA=ED$ and $AD$ is the bisector of $\\angle{EAC}$. Let $M$ be the MidPoint of $CF$. Let $X$ be the point such that $AMXE$ is a parallelogram. Prove that $BD,FX$ and $ME$ are concurrent."
+    },
+    {
+      "id": "IMOBench/IMO_2017_p4",
+      "tag": "IMOBench",
+      "subcategory": "",
+      "informal": "Let R and S be different points on a circle Ω such that RS is not a diameter. Let l be the tangent line to Ω at R. Point T is such that S is the midpoint of the line segment RT. Point J is chosen on the shorter arc RS of Ω so that the circumcircle Γ of triangle JST intersects l at two distinct points. Let A be the common point of Γ and l that is closer to R. Line AJ meets Ω again at K. Prove that the line KT is tangent to Γ."
+    },
+    {
+      "id": "IMOBench/IMO_2018_p1",
+      "tag": "IMOBench",
+      "subcategory": "",
+      "informal": "Let Γ be the circumcircle of acute-angled triangle ABC. Points D and E lie on segments AB and AC, respectively, such that AD = AE. The perpendicular bisectors of BD and CE intersect the minor arcs AB and AC of Γ at points F and G, respectively. Prove that the lines DE and F G are parallel (or are the same line)."
+    },
+    {
+      "id": "IMOBench/IMO_2018_p6",
+      "tag": "IMOBench",
+      "subcategory": "",
+      "informal": "A convex quadrilateral ABCD satisfies AB · CD = BC · DA. Point X lies inside ABCD so that ∠XAB = ∠XCD and ∠XBC = ∠XDA. Prove that ∠BXA + ∠DXC = 180◦."
+    },
+    {
+      "id": "IMOBench/IMO_2019_p2",
+      "tag": "IMOBench",
+      "subcategory": "",
+      "informal": "In triangle ABC, point A1 lies on side BC and point B1 lies on side AC. Let P and Q be points on segments AA1 and BB1, respectively, such that P Q is parallel to AB. Let P1 be a point on line P B1, such that B1 lies strictly between P and P1, and ∠P P1C = ∠BAC. Similarly, let Q1 be a point on line QA1, such that A1 lies strictly between Q and Q1, and ∠CQ1Q = ∠CBA. Prove that points P, Q, P1, and Q1 are concyclic."
+    },
+    {
+      "id": "IMOBench/IMO_2019_p6",
+      "tag": "IMOBench",
+      "subcategory": "",
+      "informal": "Let I be the incentre of acute triangle ABC with AB ≠ AC. The incircle ω of ABC is tangent to sides BC, CA, and AB at D, E, and F, respectively. The line through D perpendicular to EF meets ω again at R. Line AR meets ω again at P. The circumcircles of triangles PCE and PBF meet again at Q. Prove that lines DI and PQ meet on the line through A perpendicular to AI."
+    },
+    {
+      "id": "IMOBench/IMO_2020_p1",
+      "tag": "IMOBench",
+      "subcategory": "",
+      "informal": "Consider the convex quadrilateral ABCD. The point P is in the interior of ABCD. The following ratio equalities hold: ∠PAD : ∠PBA : ∠DPA = 1 : 2 : 3 = ∠CBP : ∠BAP : ∠BPC. Prove that the following three lines meet in a point: the internal bisectors of angles ∠ADP and ∠PCB and the perpendicular bisector of segment AB."
+    },
+    {
+      "id": "IMOBench/IMO_2021_p3",
+      "tag": "IMOBench",
+      "subcategory": "",
+      "informal": "Let D be an interior point of the acute triangle ABC with AB > AC so that ∠DAB = ∠CAD. The point E on the segment AC satisfies ∠ADE = ∠BCD, the point F on the segment AB satisfies ∠FDA = ∠DBC, and the point X on the line AC satisfies CX = BX. Let O1 and O2 be the circumcentres of the triangles ADC and EXD, respectively. Prove that the lines BC, EF, and O1O2 are concurrent"
+    },
+    {
+      "id": "IMOBench/IMO_2021_p4",
+      "tag": "IMOBench",
+      "subcategory": "",
+      "informal": "Let Γ be a circle with centre I, and ABCD a convex quadrilateral such that each of the segments AB, BC, CD and DA is tangent to Γ. Let Ω be the circumcircle of the triangle AIC. The extension of BA beyond A meets Ω at X, and the extension of BC beyond C meets Ω at Z. The extensions of AD and CD beyond D meet Ω at Y and T, respectively. Prove that AD + DT + T X + XA = CD + DY + Y Z + ZC."
+    },
+    {
+      "id": "IMOBench/IMO_2022_p4",
+      "tag": "IMOBench",
+      "subcategory": "",
+      "informal": "Let $ABCDE$ be a convex pentagon such that $BC=DE$. Assume that there is a point $T$ inside $ABCDE$ with $TB=TD,TC=TE$ and $\\angle ABT = \\angle TEA$. Let line $AB$ intersect lines $CD$ and $CT$ at points $P$ and $Q$, respectively. Assume that the points $P,B,A,Q$ occur on their line in that order. Let line $AE$ intersect $CD$ and $DT$ at points $R$ and $S$, respectively. Assume that the points $R,E,A,S$ occur on their line in that order. Prove that the points $P,S,Q,R$ lie on a circle."
+    },
+    {
+      "id": "IMOBench/IMO_2023_p2",
+      "tag": "IMOBench",
+      "subcategory": "",
+      "informal": "Let ABC be an acute-angled triangle with AB < AC. Let Ω be the circumcircle of ABC. Let S be the midpoint of the arc CB of Ω containing A. The perpendicular from A to BC meets BS at D and meets Ω again at E ̸= A. The line through D parallel to BC meets line BE at L. Denote the circumcircle of triangle BDL by ω. Let ω meet Ω again at P ̸= B. Prove that the line tangent to ω at P meets line BS on the internal angle bisector of ∠BAC."
+    },
+    {
+      "id": "IMOBench/IMO_2023_p6",
+      "tag": "IMOBench",
+      "subcategory": "",
+      "informal": "Let ABC be an equilateral triangle. Let A1, B1, C1 be interior points of ABC such that BA1 = A1C, CB1 = B1A, AC1 = C1B, and ∠BA1C + ∠CB1A + ∠AC1B = 480◦. Let BC1 and CB1 meet at A2, let CA1 and AC1 meet at B2, and let AB1 and BA1 meet at C2. Prove that if triangle A1B1C1 is scalene, then the three circumcircles of triangles AA1A2, BB1B2 and CC1C2 all pass through two common points. (Note: a scalene triangle is one where no two sides have equal length.)"
+    },
+    {
+      "id": "IMOBench/IMO_2024_p4",
+      "tag": "IMOBench",
+      "subcategory": "",
+      "informal": "Problem 4. Let ABC be a triangle with AB < AC < BC. Let the incentre and incircle of triangle ABC be I and ω, respectively. Let X be the point on line BC different from C such that the line through X parallel to AC is tangent to ω. Similarly, let Y be the point on line BC different from B such that the line through Y parallel to AB is tangent to ω. Let AI intersect the circumcircle of triangle ABC again at P ̸= A. Let K and L be the midpoints of AC and AB, respectively. Prove that ∠KIL + ∠Y P X = 180◦."
+    },
+    {
+      "id": "IMOBench/IMO_2025_p2",
+      "tag": "IMOBench",
+      "subcategory": "",
+      "informal": "Let Ω and Γ be circles with centres M and N, respectively, such that the radius of Ω is less than the radius of Γ. Suppose circles Ω and Γ intersect at two distinct points A and B. Line MN intersects Ω at C and Γ at D, such that points C, M, N and D lie on the line in that order. Let P be the circumcentre of triangle ACD. Line AP intersects Ω again at E ̸= A. Line AP intersects Γ again at F ̸= A. Let H be the orthocentre of triangle PMN. Prove that the line through H parallel to AP is tangent to the circumcircle of triangle BEF. (The orthocentre of a triangle is the point of intersection of its altitudes.)"
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/1",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "HighSchoolCompetition",
+      "informal": "Given that in triangle ABC, O is the circumcenter and I is the incenter. Line OI is perpendicular to line AI. Prove that AB + AC = 2 BC."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/10",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "HighSchoolCompetition",
+      "informal": "Segments AC and BD intersect at point P, with PA = PD and PB = PC. Let O be the center of the circumcircle of triangle PAB. Prove that lines OP and CD are perpendicular."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/2",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "HighSchoolCompetition",
+      "informal": "Given that in triangle ABC, lines AD, BE, CF are the altitudes, H is the orthocenter, O is the circumcenter. Line ED intersects line AB at M, and line FD intersects line AC at N. Prove that OH is perpendicular to MN."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/3",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "HighSchoolCompetition",
+      "informal": "In quadrilateral ABCD, AE is perpendicular to BD at point E, CF is perpendicular to BD at point F, and P is the midpoint of AC. Prove that PE = PF."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/4",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "HighSchoolCompetition",
+      "informal": "In triangle abc, d lies on ac, e on bc, f on dc; bd bisects angle abc, de bisects angle bdc, ef bisects angle dec, and lines bd and ef are parallel. Prove that angle abc equals twice angle bac."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/5",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "HighSchoolCompetition",
+      "informal": "A square OMKN is inscribed in a circle so that vertex O is the center of the circle and vertex K lies on the circle. Chord AB of the circle passes through M, and chord CD passes through N. Prove that AM * MB = CN * ND."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/6",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "HighSchoolCompetition",
+      "informal": "AB is a diameter of a circle with center O, P is a point on the circle with angle AOP a right angle, M lies between A and O, M lies between N and P, and N is on the circle. Prove that AB * AB = 2 * PM * NP."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/7",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "HighSchoolCompetition",
+      "informal": "In an acute-angled triangle ABC, two altitudes AD and CE are drawn. Perpendiculars AM and CN are dropped from A and C to the line DE. Prove that ME = DN."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/8",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "HighSchoolCompetition",
+      "informal": "On the diagonal BD of parallelogram ABCD, a point K is taken. Line AK intersects lines CD and BC at points L and M respectively. Prove that AK^2 = KL * KM."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/9",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "HighSchoolCompetition",
+      "informal": "In a circle with center O, two equal chords AB and AC and an arbitrary chord AD are drawn; line AD intersects line BC at point E. Prove that AE * AD = AC^2."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/1",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "HighSchoolCompetition",
+      "informal": "If two altitudes of a triangle are equal, then the triangle is isosceles."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/10",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "HighSchoolCompetition",
+      "informal": "In triangle ABC, if the intersection of the medians is equidistant from all three vertices, then ABC is equilateral."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/2",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "HighSchoolCompetition",
+      "informal": "In triangle ABC, M on AB and N on BC with MN parallel to AC, BN=1, MN=2, AM=3; prove AC>4."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/3",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "HighSchoolCompetition",
+      "informal": "AC is the largest side of triangle ABC; M, N on AC with AM=AB, CN=CB; if BM=BN then ABC is isosceles (BA=BC)."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/4",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "HighSchoolCompetition",
+      "informal": "In triangle ABC with angle ABC = 2*angle ACB, K the midpoint of BC and AE the altitude; prove AB = 2*EK."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/5",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "HighSchoolCompetition",
+      "informal": "In rhombus ABCD, E and F are midpoints of AB and BC; if PA=PF and PE=PC then P lies on line BD."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/6",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "HighSchoolCompetition",
+      "informal": "Let I be the incenter of triangle ABC; prove the circumcenter of triangle AIC lies on the circumcircle of triangle ABC."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/7",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "HighSchoolCompetition",
+      "informal": "BL bisects angle B (L on AC), X on AB with XL parallel to BC, the circumcircle of AXC meets BC at C and Y; prove AX = BY."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/8",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "HighSchoolCompetition",
+      "informal": "SM is the angle bisector in triangle SQT; O on ST with angle OQT = angle QTS + angle QST; prove OM bisects angle QOT."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/9",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "HighSchoolCompetition",
+      "informal": "In acute triangle ABC with altitude AH, P and Q the feet of perpendiculars from H to AB and AC; prove angle BQH = angle CPH."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/1",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "Library",
+      "informal": "Given four points a, b, c, d on a circle centered at o with equal chords |ab| = |cd|, the central angles satisfy ∠a:o:b = ∠c:o:d."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/10",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "Library",
+      "informal": "In triangle ABC, if AD bisects angle A (∠D:A:B = ∠D:A:C) with D on line BC, then |AC| * |BD| = |AB| * |CD| (the angle bisector length relation)."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/2",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "Library",
+      "informal": "If A, B, C lie on a circle centered at O, and D lies on the opposite side of line AB from C with ∠B:C:A + ∠B:D:A = 180°, then D also lies on the circle."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/3",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "Library",
+      "informal": "A convex quadrilateral ABCD whose opposite angles are equal (∠A:B:C = ∠C:D:A and ∠B:C:D = ∠D:A:B) is a parallelogram."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/4",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "Library",
+      "informal": "For four points A, B, C, D on a circle, if chords AB and CD meet at an interior point E, then |AE| * |EB| = |CE| * |ED| (power of a point)."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/5",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "Library",
+      "informal": "If O is the circumcenter of triangle ABC and lies inside the triangle, then the central angle ∠A:O:B equals twice the inscribed angle ∠A:C:B."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/6",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "Library",
+      "informal": "In a triangle ABC with circumcenter O, the side BC equals 2 * sin(∠B:A:C) * |AO| (the law of sines via the circumradius)."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/7",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "Library",
+      "informal": "In triangle abc, if d is the midpoint of ab and e is the midpoint of ac, then the side bc is twice the midsegment de."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/8",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "Library",
+      "informal": "In a right triangle with the right angle at A, the hypotenuse BC is longer than each of the legs AB and AC."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/9",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "Library",
+      "informal": "A transversal AB meets line AC at A and line BD at B with C, D on the same side; if the co-interior angles ∠C:A:B + ∠A:B:D = 180°, then lines AC and BD are parallel."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/CO20",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "OlympicProblem",
+      "informal": "In an isosceles triangle ABC with AB = BC, I is the incenter, M is the midpoint of BI, P is on side AC with AP = 3PC, PI extended to H with MH ⊥ PH. Q is the midpoint of arc AB on the circumcircle of triangle ABC. Prove BH ⊥ QH."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/Canada1997_4",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "OlympicProblem",
+      "informal": "The point O is situated inside the Parallelogram ABCD such that ∠AOB + ∠COD = 180°. Prove that ∠OBC = ∠ODC."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/Canada_1991_3",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "OlympicProblem",
+      "informal": "Let P be a point inside circle ω (with center O). Consider the set of chords of ω containing P. Prove that their midpoints all lie on a circle."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/Euler's_Theorem",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "OlympicProblem",
+      "informal": "Euler's Theorem: Let ABC be a triangle with circumcenter O and incenter I. Let D be the foot of the perpendicular from I to BC. Then OI^2 = R(R - 2r), i.e. |OI| * |OI| = |OA| * (|OA| - 2 * |ID|)."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/Example_1_1",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "OlympicProblem",
+      "informal": "Example 1.1. In quadrilateral WXYZ with perpendicular diagonals, given ∠WZX = 30°, ∠XWY = 40°, and ∠WYZ = 50°, compute ∠WXY (= 110°)."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/Iran_TST_2011_1",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "OlympicProblem",
+      "informal": "In acute triangle ABC with ∠B > ∠C, let M be the midpoint of BC and E, F the feet of the altitudes from B and C. Let K and L be the midpoints of ME and MF, and T on line KL with TA ∥ BC. Prove that TA = TM."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/JMO_2012_1",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "OlympicProblem",
+      "informal": "Problem 2.28 (JMO 2012/1). Given triangle ABC, let P, Q be on segments AB, AC with AP = AQ. Let S, R be distinct points on BC with S between B and R, ∠BPS = ∠PRS, and ∠CQR = ∠QSR. Prove that P, Q, R, S are concyclic."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/Lemma1.42",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "OlympicProblem",
+      "informal": "Lemma 1.42. Let ABC be an acute triangle inscribed in circle Ω. Let X be the midpoint of arc BC not containing A, and define Y, Z similarly. Show that the orthocenter of XYZ is the incenter I of ABC (equivalently X, I, D collinear where D is the foot from X to YZ)."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/Lemma1.45",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "OlympicProblem",
+      "informal": "(Right Angles on Incircle Chord). The incircle of triangle ABC is tangent to BC, CA, AB at D, E, F. Let M, N be the midpoints of BC, AC and I the incenter. Ray BI meets line EF at K. Show that BK ⊥ CK and K lies on line MN."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/Problem_2.30_(USAMO_1997_2)",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "OlympicProblem",
+      "informal": "Let ABC be a triangle. Take points D, E, F on the perpendicular bisectors of BC, CA, AB respectively. Show that the lines through A, B, C perpendicular to EF, FD, DE respectively are concurrent."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/Problem_3.28_(Shortlist_2001_G1).",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "OlympicProblem",
+      "informal": "Let A1 be the center of the square inscribed in acute triangle ABC with two vertices on side BC, the other two on AB and AC. Points B1 and C1 are defined similarly for squares with two vertices on AC and AB respectively. Prove that lines AA1, BB1, CC1 are concurrent."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/Problem_3.29_(USA_TSTST_2011_4)",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "OlympicProblem",
+      "informal": "Acute triangle ABC is inscribed in circle ω. Let H, O be its orthocenter and circumcenter. Let M, N be the midpoints of AB, AC. Rays MH and NH meet ω at P, Q. Lines MN and PQ meet at R. Prove that OA ⊥ RA."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/Problem_4.41_(Hong_Kong_1998)",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "OlympicProblem",
+      "informal": "Let PQRS be a cyclic quadrilateral with ∠PSR = 90° and let H, K be the feet of the altitudes from Q to lines PR and PS. Prove that HK bisects QS."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/Problem_4.42_(USAMO_1988_4)",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "OlympicProblem",
+      "informal": "Suppose triangle ABC has incenter I. Show that the circumcenters of triangles IAB, IBC, ICA lie on a circle whose center is the circumcenter of triangle ABC."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/Russian_Olympiad",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "OlympicProblem",
+      "informal": "Problem 1.41 (Russian Olympiad 1996). Points E and F are on side BC of convex quadrilateral ABCD (E closer than F to B). Given ∠BAE = ∠CDF and ∠EAF = ∠FDE, prove that ∠FAC = ∠EDB."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/Russian_Olympiad_2010",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "OlympicProblem",
+      "informal": "Triangle ABC has perimeter 4. Points X and Y lie on rays AB and AC respectively with AX = AY = 1. Segments BC and XY intersect at M. Prove that the perimeter of either triangle ABM or triangle ACM is 2."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/Simson_Line",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "OlympicProblem",
+      "informal": "Let ABC be a triangle and P be any point on the circumcircle of triangle ABC. Let X, Y, Z be the feet of the perpendiculars from P onto lines BC, CA, and AB. Prove that points X, Y, Z are collinear."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/2475",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "SyntheticProblem",
+      "informal": "In an acute triangle ABC with circumcenter O, where H is the foot of the altitude from A to BC, the angle OAB equals the angle HAC."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/2994",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "SyntheticProblem",
+      "informal": "Given a circle with center O, points A, B, T on it, M the midpoint of chord AB, and the tangent at T parallel to AB, the points O, M, T are collinear."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/3423",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "SyntheticProblem",
+      "informal": "In parallelogram ABCD, E lies on side CD between C and D, and AE bisects angle DAB; then DE equals AD."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/3452",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "SyntheticProblem",
+      "informal": "For a cyclic quadrilateral ABCD with E on the extension of AB beyond B, F on the same side of CD as A, and angle EBC equal to angle FDC, the points A, D, F are collinear."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/3506",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "SyntheticProblem",
+      "informal": "In triangle ABC, AD bisects angle A with D between B and C, and AC*2 = AB*3; then BC*2 = BD*5."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/3531",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "SyntheticProblem",
+      "informal": "In parallelogram ABCD, a line through C meets ray AB at E and ray AD at F (B between A,E and D between A,F); then AB*AF + AD*AE = AE*AF."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/3702",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "SyntheticProblem",
+      "informal": "In an isosceles triangle ABC (AB = AC) with M the midpoint of BC, any point P on line AM is equidistant from B and C."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/3941",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "SyntheticProblem",
+      "informal": "In an acute triangle ABC with orthocenter H and altitude feet D, E, F, the products AH*HD and BH*HE are equal."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/4009",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "SyntheticProblem",
+      "informal": "Two equal chords AB and CD of a circle with center O are equidistant from O, where M and N are the feet of the perpendiculars from O to AB and CD."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/4067",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "SyntheticProblem",
+      "informal": "For triangle ABC with M the midpoint of BC, circumcircle center O, and D on the circumcircle with M between A and D, we have AM*MD = BM*BM."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/12",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "SyntheticProblem",
+      "informal": "8.4. In a convex quadrilateral ABCD, angle CBD is equal to angle CAB, and angle ACD is equal to angle BDA. Prove that then angle ABC is equal to angle ADC."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/14_correct",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "SyntheticProblem",
+      "informal": "Two right-angled triangles ABC and ADC share the same hypotenuse AC, with right angles at B and D respectively. Let M be the midpoint of AC. Assuming M, B, D form a triangle, prove that triangle MBD is isosceles with angle MBD = angle MDB."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/17_correct",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "SyntheticProblem",
+      "informal": "Apollonius's Theorem. In a triangle ABC, if D is the midpoint of side BC, then |AB|^2 + |AC|^2 = 2 (|AD|^2 + |BD|^2)."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/20_correct",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "SyntheticProblem",
+      "informal": "Task 10.4. In triangle ABC, the altitude BH and medians AM and CK are drawn. Prove that triangles KHM and ABC are similar."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/26_correct",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "SyntheticProblem",
+      "informal": "2. Point K is the midpoint of hypotenuse AB of a right isosceles triangle ABC. Points L and M are chosen on legs BC and AC respectively such that BL = CM. Prove that triangle LMK is also a right isosceles triangle."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/2_correct",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "SyntheticProblem",
+      "informal": "In a right-angled triangle ABC with the right angle at A, let M be the midpoint of the hypotenuse BC. Let D be the foot of the perpendicular from M to leg AB. Prove that D is the midpoint of AB."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/3_corrected",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "SyntheticProblem",
+      "informal": "In a right-angled triangle ABC with the right angle at A, let D be the foot of the altitude from A to the hypotenuse BC. Prove that |AD|^2 = |BD| * |DC| (geometric mean theorem)."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/4_correct",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "SyntheticProblem",
+      "informal": "In an isosceles triangle ABC with |AB| = |AC|, let I be the incenter. Prove that triangle IBC is also isosceles."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/6",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "SyntheticProblem",
+      "informal": "2. Points E and F are the midpoints of sides BC and CD respectively of rectangle ABCD. Prove that AE < 2 EF."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/7_correct",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "SyntheticProblem",
+      "informal": "Thales's Theorem (converse): In a triangle ABC, let M be the midpoint of side BC. If |AM| = |BM| (the median equals half of BC), prove that the triangle is right-angled at A."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/1",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "UniGeo",
+      "informal": "Triangles STU and SUV lie on opposite sides of line SU. Given that ∠UVS = 90°, ∠USV = ∠SUT, and ∠STU = 90°, prove that UV = ST."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/10",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "UniGeo",
+      "informal": "Triangles STV and RUW are given with ∠SVT = ∠WRU and ∠VST = ∠RWU. Prove that SV · RU = TV · RW."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/2",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "UniGeo",
+      "informal": "Triangles PST, QRS, and PQS are given with R on the opposite side of line QS from P (and the same side of PS as Q), and T on the opposite side of line PS from Q (and the same side of QS as P). Given ∠RQS = ∠SPT, PT = QR, PQ = QS, and QS = SP, prove that triangles PST and QSR are congruent."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/3",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "UniGeo",
+      "informal": "In quadrilateral GHJI, given IJ = GH and that line GH is parallel to line IJ, prove that HJ = GI."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/4",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "UniGeo",
+      "informal": "In quadrilateral STVU, given UV = SU and ∠SUT = ∠VUT, prove that ST = TV."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/5",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "UniGeo",
+      "informal": "Triangles EFI and GHI are given with I between E and G and between H and F. Given ∠HGI = ∠FEI, prove that triangles EIF and GIH are similar."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/6",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "UniGeo",
+      "informal": "Triangles HIK and IJK are given with K between H and J. Given ∠HKI = 90°, ∠IKJ = 90°, and ∠HIJ = 90°, prove that triangles IJK and HIK are similar."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/7",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "UniGeo",
+      "informal": "Lines SU and VX are cut by transversal RY meeting SU at T (between S and U) and VX at W (between V and X), with V on the same side of RY as S and X on the same side as U. Given ∠RTS + ∠VWY = 180°, prove that line VX is parallel to line SU."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/8",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "UniGeo",
+      "informal": "With U between T and V on line TV, X between T and W on line TW, given ∠TUX = ∠TWV and line UX parallel to line VW, prove that ∠UVW = ∠TWV."
+    },
+    {
+      "id": "LeanGeoBench_GeoTheorem/9",
+      "tag": "LeanGeoBench_GeoTheorem",
+      "subcategory": "UniGeo",
+      "informal": "Triangles QST and RUV are given with ∠URV = ∠STQ and RV · ST = RU · QT. Prove that ∠RUV = ∠QST."
+    },
+    {
+      "id": "OmniGeometry/pascal_45",
+      "tag": "OmniGeometry",
+      "subcategory": "pascal",
+      "difficulty": 1.0,
+      "informal": "Points with coordinates $(1,1),(5,1)$ and $(1,7)$ are three vertices of a rectangle. What are the coordinates of the fourth vertex of the rectangle?\nProve that the answer/conclusion is: (5,7)"
+    },
+    {
+      "id": "OmniGeometry/cayley_3",
+      "tag": "OmniGeometry",
+      "subcategory": "cayley",
+      "difficulty": 2.5,
+      "informal": "In a regular pentagon $PQRST$, what is the measure of $\\angle PRS$?\nProve that the answer/conclusion is: 72^{\\circ}"
+    },
+    {
+      "id": "OmniGeometry/cayley_97",
+      "tag": "OmniGeometry",
+      "subcategory": "cayley",
+      "difficulty": 2.5,
+      "informal": "What is the length of $SR$ if in $\\triangle PQR$, $PS$ is perpendicular to $QR$, $RT$ is perpendicular to $PQ$, $PT=1$, $TQ=4$, and $QS=3$?\nProve that the answer/conclusion is: \\frac{11}{3}"
+    },
+    {
+      "id": "OmniGeometry/fermat_94",
+      "tag": "OmniGeometry",
+      "subcategory": "fermat",
+      "difficulty": 2.5,
+      "informal": "A square is cut along a diagonal and reassembled to form a parallelogram \\( PQRS \\). If \\( PR=90 \\mathrm{~mm} \\), what is the area of the original square, in \\( \\mathrm{mm}^{2} \\)?\nProve that the answer/conclusion is: 1620 \\mathrm{~mm}^{2}"
+    },
+    {
+      "id": "OmniGeometry/HMMT_2_115",
+      "tag": "OmniGeometry",
+      "subcategory": "HMMT_2",
+      "difficulty": 3.5,
+      "informal": "Let $(x, y)$ be a point in the cartesian plane, $x, y>0$. Find a formula in terms of $x$ and $y$ for the minimal area of a right triangle with hypotenuse passing through $(x, y)$ and legs contained in the $x$ and $y$ axes.\nProve that the answer/conclusion is: 2 x y"
+    },
+    {
+      "id": "OmniGeometry/HMMT_2_184",
+      "tag": "OmniGeometry",
+      "subcategory": "HMMT_2",
+      "difficulty": 3.5,
+      "informal": "Square $A B C D$ has side length 1. A dilation is performed about point $A$, creating square $A B^{\\prime} C^{\\prime} D^{\\prime}$. If $B C^{\\prime}=29$, determine the area of triangle $B D C^{\\prime}$.\nProve that the answer/conclusion is: 420"
+    },
+    {
+      "id": "OmniGeometry/HMMT_2_307",
+      "tag": "OmniGeometry",
+      "subcategory": "HMMT_2",
+      "difficulty": 3.5,
+      "informal": "Let $A B C D E$ be a convex pentagon such that $\\angle A B C=\\angle A C D=\\angle A D E=90^{\\circ}$ and $A B=B C=C D=D E=1$. Compute $A E$.\nProve that the answer/conclusion is: 2"
+    },
+    {
+      "id": "OmniGeometry/HMMT_2_48",
+      "tag": "OmniGeometry",
+      "subcategory": "HMMT_2",
+      "difficulty": 3.5,
+      "informal": "Two concentric circles have radii $r$ and $R>r$. Three new circles are drawn so that they are each tangent to the big two circles and tangent to the other two new circles. Find $\\frac{R}{r}$.\nProve that the answer/conclusion is: 3"
+    },
+    {
+      "id": "OmniGeometry/HMMT_11_145",
+      "tag": "OmniGeometry",
+      "subcategory": "HMMT_11",
+      "difficulty": 4.0,
+      "informal": "Let $A B C D$ be an isosceles trapezoid with parallel bases $A B=1$ and $C D=2$ and height 1. Find the area of the region containing all points inside $A B C D$ whose projections onto the four sides of the trapezoid lie on the segments formed by $A B, B C, C D$ and $D A$.\nProve that the answer/conclusion is: \\frac{5}{8}"
+    },
+    {
+      "id": "OmniGeometry/HMMT_11_413",
+      "tag": "OmniGeometry",
+      "subcategory": "HMMT_11",
+      "difficulty": 4.0,
+      "informal": "Let $L O V E R$ be a convex pentagon such that $L O V E$ is a rectangle. Given that $O V=20$ and $L O=V E=R E=R L=23$, compute the radius of the circle passing through $R, O$, and $V$.\nProve that the answer/conclusion is: 23"
+    },
+    {
+      "id": "OmniGeometry/HMMT_11_480",
+      "tag": "OmniGeometry",
+      "subcategory": "HMMT_11",
+      "difficulty": 4.0,
+      "informal": "Let $T$ be a trapezoid with two right angles and side lengths $4,4,5$, and $\\sqrt{17}$. Two line segments are drawn, connecting the midpoints of opposite sides of $T$ and dividing $T$ into 4 regions. If the difference between the areas of the largest and smallest of these regions is $d$, compute $240 d$.\nProve that the answer/conclusion is: 120"
+    },
+    {
+      "id": "OmniGeometry/HMMT_11_520",
+      "tag": "OmniGeometry",
+      "subcategory": "HMMT_11",
+      "difficulty": 4.0,
+      "informal": "Alice and Bob play the following \"point guessing game.\" First, Alice marks an equilateral triangle $A B C$ and a point $D$ on segment $B C$ satisfying $B D=3$ and $C D=5$. Then, Alice chooses a point $P$ on line $A D$ and challenges Bob to mark a point $Q \\neq P$ on line $A D$ such that $\\frac{B Q}{Q C}=\\frac{B P}{P C}$. Alice wins if and only if Bob is unable to choose such a point. If Alice wins, what are the possible values of $\\frac{B P}{P C}$ for the $P$ she chose?\nProve that the answer/conclusion is: \\frac{\\sqrt{3}}{3}, 1, \\frac{3 \\sqrt{3}}{5}"
+    },
+    {
+      "id": "OmniGeometry/HMMT_11_532",
+      "tag": "OmniGeometry",
+      "subcategory": "HMMT_11",
+      "difficulty": 4.0,
+      "informal": "$A B C D$ is a rectangle with $A B=20$ and $B C=3$. A circle with radius 5, centered at the midpoint of $D C$, meets the rectangle at four points: $W, X, Y$, and $Z$. Find the area of quadrilateral $W X Y Z$.\nProve that the answer/conclusion is: 27"
+    },
+    {
+      "id": "OmniGeometry/HMMT_11_535",
+      "tag": "OmniGeometry",
+      "subcategory": "HMMT_11",
+      "difficulty": 4.0,
+      "informal": "A right triangle has area 5 and a hypotenuse of length 5. Find its perimeter.\nProve that the answer/conclusion is: 5+3 \\sqrt{5}"
+    },
+    {
+      "id": "OmniGeometry/HMMT_11_631",
+      "tag": "OmniGeometry",
+      "subcategory": "HMMT_11",
+      "difficulty": 4.0,
+      "informal": "Let $A B C$ be a triangle with $A B=5, A C=4, B C=6$. The angle bisector of $C$ intersects side $A B$ at $X$. Points $M$ and $N$ are drawn on sides $B C$ and $A C$, respectively, such that $\\overline{X M} \\| \\overline{A C}$ and $\\overline{X N} \\| \\overline{B C}$. Compute the length $M N$.\nProve that the answer/conclusion is: \\frac{3 \\sqrt{14}}{5}"
+    },
+    {
+      "id": "OmniGeometry/HMMT_11_658",
+      "tag": "OmniGeometry",
+      "subcategory": "HMMT_11",
+      "difficulty": 4.0,
+      "informal": "Triangle $A B C$ has $A B=4, B C=3$, and a right angle at $B$. Circles $\\omega_{1}$ and $\\omega_{2}$ of equal radii are drawn such that $\\omega_{1}$ is tangent to $A B$ and $A C, \\omega_{2}$ is tangent to $B C$ and $A C$, and $\\omega_{1}$ is tangent to $\\omega_{2}$. Find the radius of $\\omega_{1}$.\nProve that the answer/conclusion is: \\frac{5}{7}"
+    },
+    {
+      "id": "OmniGeometry/HMMT_11_828",
+      "tag": "OmniGeometry",
+      "subcategory": "HMMT_11",
+      "difficulty": 4.0,
+      "informal": "Points $A, B, C, D$ lie on a circle in that order such that $\\frac{A B}{B C}=\\frac{D A}{C D}$. If $A C=3$ and $B D=B C=4$, find $A D$.\nProve that the answer/conclusion is: \\frac{3}{2}"
+    },
+    {
+      "id": "OmniGeometry/HMMT_11_834",
+      "tag": "OmniGeometry",
+      "subcategory": "HMMT_11",
+      "difficulty": 4.0,
+      "informal": "Regular octagon $C H I L D R E N$ has area 1. Find the area of pentagon $C H I L D$.\nProve that the answer/conclusion is: \\frac{1}{2}"
+    },
+    {
+      "id": "OmniGeometry/HMMT_11_890",
+      "tag": "OmniGeometry",
+      "subcategory": "HMMT_11",
+      "difficulty": 4.0,
+      "informal": "Let $A B C$ be a triangle with $A B=5, B C=4$, and $C A=3$. Initially, there is an ant at each vertex. The ants start walking at a rate of 1 unit per second, in the direction $A \\rightarrow B \\rightarrow C \\rightarrow A$ (so the ant starting at $A$ moves along ray $\\overrightarrow{A B}$, etc.). For a positive real number $t$ less than 3, let $A(t)$ be the area of the triangle whose vertices are the positions of the ants after $t$ seconds have elapsed. For what positive real number $t$ less than 3 is $A(t)$ minimized?\nProve that the answer/conclusion is: \\frac{47}{24}"
+    },
+    {
+      "id": "OmniGeometry/HMMT_2_521",
+      "tag": "OmniGeometry",
+      "subcategory": "HMMT_2",
+      "difficulty": 4.0,
+      "informal": "Let $ABCDEF$ be a regular hexagon. Let $P$ be the circle inscribed in $\\triangle BDF$. Find the ratio of the area of circle $P$ to the area of rectangle $ABDE$.\nProve that the answer/conclusion is: \\frac{\\pi \\sqrt{3}}{12}"
+    },
+    {
+      "id": "OmniGeometry/HMMT_11_164",
+      "tag": "OmniGeometry",
+      "subcategory": "HMMT_11",
+      "difficulty": 4.5,
+      "informal": "Let $A_{1} A_{2} \\ldots A_{6}$ be a regular hexagon with side length $11 \\sqrt{3}$, and let $B_{1} B_{2} \\ldots B_{6}$ be another regular hexagon completely inside $A_{1} A_{2} \\ldots A_{6}$ such that for all $i \\in\\{1,2, \\ldots, 5\\}, A_{i} A_{i+1}$ is parallel to $B_{i} B_{i+1}$. Suppose that the distance between lines $A_{1} A_{2}$ and $B_{1} B_{2}$ is 7 , the distance between lines $A_{2} A_{3}$ and $B_{2} B_{3}$ is 3 , and the distance between lines $A_{3} A_{4}$ and $B_{3} B_{4}$ is 8 . Compute the side length of $B_{1} B_{2} \\ldots B_{6}$.\nProve that the answer/conclusion is: 3 \\sqrt{3}"
+    },
+    {
+      "id": "OmniGeometry/HMMT_11_240",
+      "tag": "OmniGeometry",
+      "subcategory": "HMMT_11",
+      "difficulty": 4.5,
+      "informal": "Two distinct similar rhombi share a diagonal. The smaller rhombus has area 1, and the larger rhombus has area 9. Compute the side length of the larger rhombus.\nProve that the answer/conclusion is: \\sqrt{15}"
+    },
+    {
+      "id": "OmniGeometry/HMMT_11_305",
+      "tag": "OmniGeometry",
+      "subcategory": "HMMT_11",
+      "difficulty": 4.5,
+      "informal": "Consider parallelogram $A B C D$ with $A B>B C$. Point $E$ on $\\overline{A B}$ and point $F$ on $\\overline{C D}$ are marked such that there exists a circle $\\omega_{1}$ passing through $A, D, E, F$ and a circle $\\omega_{2}$ passing through $B, C, E, F$. If $\\omega_{1}, \\omega_{2}$ partition $\\overline{B D}$ into segments $\\overline{B X}, \\overline{X Y}, \\overline{Y D}$ in that order, with lengths $200,9,80$, respectively, compute $B C$.\nProve that the answer/conclusion is: 51"
+    },
+    {
+      "id": "OmniGeometry/HMMT_11_95",
+      "tag": "OmniGeometry",
+      "subcategory": "HMMT_11",
+      "difficulty": 4.5,
+      "informal": "Let $A B$ be a segment of length 2 with midpoint $M$. Consider the circle with center $O$ and radius $r$ that is externally tangent to the circles with diameters $A M$ and $B M$ and internally tangent to the circle with diameter $A B$. Determine the value of $r$.\nProve that the answer/conclusion is: \\frac{1}{3}"
+    },
+    {
+      "id": "OmniGeometry/HMMT_2_1120",
+      "tag": "OmniGeometry",
+      "subcategory": "HMMT_2",
+      "difficulty": 4.5,
+      "informal": "Circle $\\Omega$ has radius 5. Points $A$ and $B$ lie on $\\Omega$ such that chord $A B$ has length 6. A unit circle $\\omega$ is tangent to chord $A B$ at point $T$. Given that $\\omega$ is also internally tangent to $\\Omega$, find $A T \\cdot B T$.\nProve that the answer/conclusion is: 2"
+    },
+    {
+      "id": "OmniGeometry/HMMT_2_275",
+      "tag": "OmniGeometry",
+      "subcategory": "HMMT_2",
+      "difficulty": 4.5,
+      "informal": "Consider triangle $A B C$ with $\\angle A=2 \\angle B$. The angle bisectors from $A$ and $C$ intersect at $D$, and the angle bisector from $C$ intersects $\\overline{A B}$ at $E$. If $\\frac{D E}{D C}=\\frac{1}{3}$, compute $\\frac{A B}{A C}$.\nProve that the answer/conclusion is: \\frac{7}{9}"
+    },
+    {
+      "id": "OmniGeometry/HMMT_2_670",
+      "tag": "OmniGeometry",
+      "subcategory": "HMMT_2",
+      "difficulty": 4.5,
+      "informal": "Let $ABC$ be an acute triangle with incenter $I$ and circumcenter $O$. Assume that $\\angle OIA=90^{\\circ}$. Given that $AI=97$ and $BC=144$, compute the area of $\\triangle ABC$.\nProve that the answer/conclusion is: 14040"
+    },
+    {
+      "id": "OmniGeometry/HMMT_11_338",
+      "tag": "OmniGeometry",
+      "subcategory": "HMMT_11",
+      "difficulty": 4.75,
+      "informal": "Let $S$ be the set of all nondegenerate triangles formed from the vertices of a regular octagon with side length 1. Find the ratio of the largest area of any triangle in $S$ to the smallest area of any triangle in $S$.\nProve that the answer/conclusion is: 3+2 \\sqrt{2}"
+    },
+    {
+      "id": "OmniGeometry/HMMT_11_277",
+      "tag": "OmniGeometry",
+      "subcategory": "HMMT_11",
+      "difficulty": 5.0,
+      "informal": "Let $A B C D E F$ be a convex hexagon with the following properties. (a) $\\overline{A C}$ and $\\overline{A E}$ trisect $\\angle B A F$. (b) $\\overline{B E} \\| \\overline{C D}$ and $\\overline{C F} \\| \\overline{D E}$. (c) $A B=2 A C=4 A E=8 A F$. Suppose that quadrilaterals $A C D E$ and $A D E F$ have area 2014 and 1400, respectively. Find the area of quadrilateral $A B C D$.\nProve that the answer/conclusion is: 7295"
+    },
+    {
+      "id": "OmniGeometry/HMMT_11_346",
+      "tag": "OmniGeometry",
+      "subcategory": "HMMT_11",
+      "difficulty": 5.0,
+      "informal": "Points $A, B, C$ lie on a circle \\omega such that $B C$ is a diameter. $A B$ is extended past $B$ to point $B^{\\prime}$ and $A C$ is extended past $C$ to point $C^{\\prime}$ such that line $B^{\\prime} C^{\\prime}$ is parallel to $B C$ and tangent to \\omega at point $D$. If $B^{\\prime} D=4$ and $C^{\\prime} D=6$, compute $B C$.\nProve that the answer/conclusion is: \\frac{24}{5}"
+    },
+    {
+      "id": "OmniGeometry/HMMT_11_781",
+      "tag": "OmniGeometry",
+      "subcategory": "HMMT_11",
+      "difficulty": 5.0,
+      "informal": "Let $P$ and $Q$ be points on line $l$ with $P Q=12$. Two circles, $\\omega$ and $\\Omega$, are both tangent to $l$ at $P$ and are externally tangent to each other. A line through $Q$ intersects $\\omega$ at $A$ and $B$, with $A$ closer to $Q$ than $B$, such that $A B=10$. Similarly, another line through $Q$ intersects $\\Omega$ at $C$ and $D$, with $C$ closer to $Q$ than $D$, such that $C D=7$. Find the ratio $A D / B C$.\nProve that the answer/conclusion is: \\frac{8}{9}"
+    },
+    {
+      "id": "OmniGeometry/HMMT_11_786",
+      "tag": "OmniGeometry",
+      "subcategory": "HMMT_11",
+      "difficulty": 5.0,
+      "informal": "Let $\\triangle X Y Z$ be a right triangle with $\\angle X Y Z=90^{\\circ}$. Suppose there exists an infinite sequence of equilateral triangles $X_{0} Y_{0} T_{0}, X_{1} Y_{1} T_{1}, \\ldots$ such that $X_{0}=X, Y_{0}=Y, X_{i}$ lies on the segment $X Z$ for all $i \\geq 0, Y_{i}$ lies on the segment $Y Z$ for all $i \\geq 0, X_{i} Y_{i}$ is perpendicular to $Y Z$ for all $i \\geq 0, T_{i}$ and $Y$ are separated by line $X Z$ for all $i \\geq 0$, and $X_{i}$ lies on segment $Y_{i-1} T_{i-1}$ for $i \\geq 1$. Let $\\mathcal{P}$ denote the union of the equilateral triangles. If the area of $\\mathcal{P}$ is equal to the area of $X Y Z$, find $\\frac{X Y}{Y Z}$.\nProve that the answer/conclusion is: 1"
+    },
+    {
+      "id": "OmniGeometry/HMMT_11_824",
+      "tag": "OmniGeometry",
+      "subcategory": "HMMT_11",
+      "difficulty": 5.0,
+      "informal": "Two unit squares $S_{1}$ and $S_{2}$ have horizontal and vertical sides. Let $x$ be the minimum distance between a point in $S_{1}$ and a point in $S_{2}$, and let $y$ be the maximum distance between a point in $S_{1}$ and a point in $S_{2}$. Given that $x=5$, the difference between the maximum and minimum possible values for $y$ can be written as $a+b \\sqrt{c}$, where $a, b$, and $c$ are integers and $c$ is positive and square-free. Find $100 a+10 b+c$.\nProve that the answer/conclusion is: 472"
+    },
+    {
+      "id": "OmniGeometry/HMMT_2_1129",
+      "tag": "OmniGeometry",
+      "subcategory": "HMMT_2",
+      "difficulty": 5.0,
+      "informal": "$A B C D$ is a cyclic quadrilateral in which $A B=3, B C=5, C D=6$, and $A D=10 . M, I$, and $T$ are the feet of the perpendiculars from $D$ to lines $A B, A C$, and $B C$ respectively. Determine the value of $M I / I T$.\nProve that the answer/conclusion is: \\frac{25}{9}"
+    },
+    {
+      "id": "OmniGeometry/HMMT_2_176",
+      "tag": "OmniGeometry",
+      "subcategory": "HMMT_2",
+      "difficulty": 5.0,
+      "informal": "Let $\\triangle A B C$ be a triangle with $A B=7, B C=1$, and $C A=4 \\sqrt{3}$. The angle trisectors of $C$ intersect $\\overline{A B}$ at $D$ and $E$, and lines $\\overline{A C}$ and $\\overline{B C}$ intersect the circumcircle of $\\triangle C D E$ again at $X$ and $Y$, respectively. Find the length of $X Y$.\nProve that the answer/conclusion is: \\frac{112}{65}"
+    },
+    {
+      "id": "OmniGeometry/HMMT_2_194",
+      "tag": "OmniGeometry",
+      "subcategory": "HMMT_2",
+      "difficulty": 5.0,
+      "informal": "Point $A$ lies at $(0,4)$ and point $B$ lies at $(3,8)$. Find the $x$-coordinate of the point $X$ on the $x$-axis maximizing $\\angle AXB$.\nProve that the answer/conclusion is: 5 \\sqrt{2}-3"
+    },
+    {
+      "id": "OmniGeometry/HMMT_2_506",
+      "tag": "OmniGeometry",
+      "subcategory": "HMMT_2",
+      "difficulty": 5.0,
+      "informal": "Let \\(A B C\\) be an acute triangle with circumcenter \\(O\\) such that \\(A B=4, A C=5\\), and \\(B C=6\\). Let \\(D\\) be the foot of the altitude from \\(A\\) to \\(B C\\), and \\(E\\) be the intersection of \\(A O\\) with \\(B C\\). Suppose that \\(X\\) is on \\(B C\\) between \\(D\\) and \\(E\\) such that there is a point \\(Y\\) on \\(A D\\) satisfying \\(X Y \\parallel A O\\) and \\(Y O \\perp A X\\). Determine the length of \\(B X\\).\nProve that the answer/conclusion is: \\frac{96}{41}"
+    },
+    {
+      "id": "OmniGeometry/HMMT_2_76",
+      "tag": "OmniGeometry",
+      "subcategory": "HMMT_2",
+      "difficulty": 5.0,
+      "informal": "Segments \\(AA', BB'\\), and \\(CC'\\), each of length 2, all intersect at a point \\(O\\). If \\(\\angle AOC'=\\angle BOA'=\\angle COB'=60^{\\circ}\\), find the maximum possible value of the sum of the areas of triangles \\(AOC', BOA'\\), and \\(COB'\\).\nProve that the answer/conclusion is: \\sqrt{3}"
+    },
+    {
+      "id": "OmniGeometry/problems_from_the_kmal_magazine_23",
+      "tag": "OmniGeometry",
+      "subcategory": "problems_from_the_kmal_magazine",
+      "difficulty": 5.0,
+      "informal": "Fix a triangle $ABC$. We say that triangle $XYZ$ is elegant if $X$ lies on segment $BC$, $Y$ lies on segment $CA$, $Z$ lies on segment $AB$, and $XYZ$ is similar to $ABC$ (i.e., $\\angle A=\\angle X, \\angle B=\\angle Y, \\angle C=\\angle Z $). Of all the elegant triangles, which one has the smallest perimeter?\nProve that the answer/conclusion is: \\text{the medial triangle}"
+    },
+    {
+      "id": "OmniGeometry/HMMT_11_301",
+      "tag": "OmniGeometry",
+      "subcategory": "HMMT_11",
+      "difficulty": 5.25,
+      "informal": "In acute $\\triangle A B C$ with centroid $G, A B=22$ and $A C=19$. Let $E$ and $F$ be the feet of the altitudes from $B$ and $C$ to $A C$ and $A B$ respectively. Let $G^{\\prime}$ be the reflection of $G$ over $B C$. If $E, F, G$, and $G^{\\prime}$ lie on a circle, compute $B C$.\nProve that the answer/conclusion is: 13"
+    },
+    {
+      "id": "OmniGeometry/HMMT_2_1217",
+      "tag": "OmniGeometry",
+      "subcategory": "HMMT_2",
+      "difficulty": 5.25,
+      "informal": "Acute triangle $A B C$ has circumcenter $O$. The bisector of $\\angle A B C$ and the altitude from $C$ to side $A B$ intersect at $X$. Suppose that there is a circle passing through $B, O, X$, and $C$. If $\\angle B A C=n^{\\circ}$, where $n$ is a positive integer, compute the largest possible value of $n$.\nProve that the answer/conclusion is: 67"
+    },
+    {
+      "id": "OmniGeometry/HMMT_2_453",
+      "tag": "OmniGeometry",
+      "subcategory": "HMMT_2",
+      "difficulty": 5.25,
+      "informal": "Two circles have radii 13 and 30, and their centers are 41 units apart. The line through the centers of the two circles intersects the smaller circle at two points; let $A$ be the one outside the larger circle. Suppose $B$ is a point on the smaller circle and $C$ a point on the larger circle such that $B$ is the midpoint of $A C$. Compute the distance $A C$.\nProve that the answer/conclusion is: 12 \\sqrt{13}"
+    },
+    {
+      "id": "OmniGeometry/HMMT_2_464",
+      "tag": "OmniGeometry",
+      "subcategory": "HMMT_2",
+      "difficulty": 5.25,
+      "informal": "Let $A B C$ be a triangle with $A B=6, A C=7, B C=8$. Let $I$ be the incenter of $A B C$. Points $Z$ and $Y$ lie on the interior of segments $A B$ and $A C$ respectively such that $Y Z$ is tangent to the incircle. Given point $P$ such that $$\\angle Z P C=\\angle Y P B=90^{\\circ}$$ find the length of $I P$.\nProve that the answer/conclusion is: \\frac{\\sqrt{30}}{2}"
+    },
+    {
+      "id": "OmniGeometry/HMMT_2_513",
+      "tag": "OmniGeometry",
+      "subcategory": "HMMT_2",
+      "difficulty": 5.25,
+      "informal": "Let acute triangle $ABC$ have circumcenter $O$, and let $M$ be the midpoint of $BC$. Let $P$ be the unique point such that $\\angle BAP=\\angle CAM, \\angle CAP=\\angle BAM$, and $\\angle APO=90^{\\circ}$. If $AO=53, OM=28$, and $AM=75$, compute the perimeter of $\\triangle BPC$.\nProve that the answer/conclusion is: 192"
+    },
+    {
+      "id": "OmniGeometry/HMMT_2_671",
+      "tag": "OmniGeometry",
+      "subcategory": "HMMT_2",
+      "difficulty": 5.25,
+      "informal": "Let $A B C$ be a triangle with $A B=13, B C=14, C A=15$. Let $O$ be the circumcenter of $A B C$. Find the distance between the circumcenters of triangles $A O B$ and $A O C$.\nProve that the answer/conclusion is: \\frac{91}{6}"
+    },
+    {
+      "id": "OmniGeometry/HMMT_2_788",
+      "tag": "OmniGeometry",
+      "subcategory": "HMMT_2",
+      "difficulty": 5.25,
+      "informal": "Let $A B C$ be a triangle such that $A B=13, B C=14, C A=15$ and let $E, F$ be the feet of the altitudes from $B$ and $C$, respectively. Let the circumcircle of triangle $A E F$ be $\\omega$. We draw three lines, tangent to the circumcircle of triangle $A E F$ at $A, E$, and $F$. Compute the area of the triangle these three lines determine.\nProve that the answer/conclusion is: \\frac{462}{5}"
+    },
+    {
+      "id": "OmniGeometry/HMMT_11_273",
+      "tag": "OmniGeometry",
+      "subcategory": "HMMT_11",
+      "difficulty": 5.5,
+      "informal": "Triangle $A B C$ satisfies $\\angle B>\\angle C$. Let $M$ be the midpoint of $B C$, and let the perpendicular bisector of $B C$ meet the circumcircle of $\\triangle A B C$ at a point $D$ such that points $A, D, C$, and $B$ appear on the circle in that order. Given that $\\angle A D M=68^{\\circ}$ and $\\angle D A C=64^{\\circ}$, find $\\angle B$.\nProve that the answer/conclusion is: 86^{\\circ}"
+    },
+    {
+      "id": "OmniGeometry/HMMT_11_424",
+      "tag": "OmniGeometry",
+      "subcategory": "HMMT_11",
+      "difficulty": 6.0,
+      "informal": "Let \\(\\triangle A B C\\) be a right triangle with right angle \\(C\\). Let \\(I\\) be the incenter of \\(A B C\\), and let \\(M\\) lie on \\(A C\\) and \\(N\\) on \\(B C\\), respectively, such that \\(M, I, N\\) are collinear and \\(\\overline{M N}\\) is parallel to \\(A B\\). If \\(A B=36\\) and the perimeter of \\(C M N\\) is 48, find the area of \\(A B C\\).\nProve that the answer/conclusion is: 252"
+    },
+    {
+      "id": "OmniGeometry/usamo_63",
+      "tag": "OmniGeometry",
+      "subcategory": "usamo",
+      "difficulty": 6.0,
+      "informal": "$P$ lies between the rays $OA$ and $OB$ . Find $Q$ on $OA$ and $R$ on $OB$ collinear with $P$ so that $\\frac{1}{PQ} + \\frac{1}{PR}$ is as large as possible.\nProve that the answer/conclusion is: The intersections of \\(OA\\) and \\(OB\\) with the perpendicular to \\(PO\\) at \\(P\\)."
+    },
+    {
+      "id": "OmniGeometry/usa_team_selection_test_33",
+      "tag": "OmniGeometry",
+      "subcategory": "usa_team_selection_test",
+      "difficulty": 6.5,
+      "informal": "Determine the smallest positive real number $ k$ with the following property. Let $ ABCD$ be a convex quadrilateral, and let points $ A_1$, $ B_1$, $ C_1$, and $ D_1$ lie on sides $ AB$, $ BC$, $ CD$, and $ DA$, respectively. Consider the areas of triangles $ AA_1D_1$, $ BB_1A_1$, $ CC_1B_1$ and $ DD_1C_1$; let $ S$ be the sum of the two smallest ones, and let $ S_1$ be the area of quadrilateral $ A_1B_1C_1D_1$. Then we always have $ kS_1\\ge S$.\n\n[i]Author: Zuming Feng and Oleg Golberg, USA[/i]\nProve that the answer/conclusion is: 1"
+    },
+    {
+      "id": "OmniGeometry/usa_team_selection_test_8",
+      "tag": "OmniGeometry",
+      "subcategory": "usa_team_selection_test",
+      "difficulty": 6.5,
+      "informal": "Let $ ABP, BCQ, CAR$ be three non-overlapping triangles erected outside of acute triangle $ ABC$. Let $ M$ be the midpoint of segment $ AP$. Given that $ \\angle PAB \\equal{} \\angle CQB \\equal{} 45^\\circ$, $ \\angle ABP \\equal{} \\angle QBC \\equal{} 75^\\circ$, $ \\angle RAC \\equal{} 105^\\circ$, and $ RQ^2 \\equal{} 6CM^2$, compute $ AC^2/AR^2$.\r\n\r\n[i]Zuming Feng.[/i]\nProve that the answer/conclusion is: \\frac{2}{3}"
+    },
+    {
+      "id": "OmniGeometry/imo_41",
+      "tag": "OmniGeometry",
+      "subcategory": "imo",
+      "difficulty": 7.0,
+      "informal": "Let $ABC$ be a triangle with $\\angle BAC = 60^{\\circ}$. Let $AP$ bisect $\\angle BAC$ and let $BQ$ bisect  $\\angle ABC$, with $P$ on $BC$ and $Q$ on $AC$. If $AB + BP = AQ + QB$, what are the angles of the triangle?\nProve that the answer/conclusion is: \\angle B=80^{\\circ},\\angle C=40^{\\circ}"
+    },
+    {
+      "id": "OmniGeometry/putnam_84",
+      "tag": "OmniGeometry",
+      "subcategory": "putnam",
+      "difficulty": 7.0,
+      "informal": "For $i = 1,2$ let $T_i$ be a triangle with side lengths $a_i, b_i, c_i$, and area $A_i$. Suppose that $a_1 \\le a_2, b_1 \\le b_2, c_1 \\le c_2$, and that $T_2$ is an acute triangle. Does it follow that $A_1 \\le A_2$?\nProve that the answer/conclusion is: Yes, $A_1 \\le A_2$."
+    },
+    {
+      "id": "OmniGeometry/balkan_mo_shortlist_1",
+      "tag": "OmniGeometry",
+      "subcategory": "balkan_mo_shortlist",
+      "difficulty": 7.5,
+      "informal": "We draw two lines $(\\ell_1) , (\\ell_2)$ through the orthocenter $H$ of the triangle $ABC$ such that each one is dividing the triangle into two figures of equal area and equal perimeters. Find the angles of the triangle.\nProve that the answer/conclusion is: 60^\\circ, 60^\\circ, 60^\\circ"
+    },
+    {
+      "id": "OmniGeometry/china_team_selection_test_70",
+      "tag": "OmniGeometry",
+      "subcategory": "china_team_selection_test",
+      "difficulty": 7.5,
+      "informal": "Let the circumcenter of triangle $ABC$ be $O$. $H_A$ is the projection of $A$ onto $BC$. The extension of $AO$ intersects the circumcircle of $BOC$ at $A'$. The projections of $A'$ onto $AB, AC$ are $D,E$, and $O_A$ is the circumcentre of triangle $DH_AE$. Define $H_B, O_B, H_C, O_C$ similarly. \nProve: $H_AO_A, H_BO_B, H_CO_C$ are concurrent\nProve that the answer/conclusion is: \\text{The lines } H_AO_A, H_BO_B, \\text{ and } H_CO_C \\text{ are concurrent at the orthocenter of } \\triangle H_AH_BH_C."
+    },
+    {
+      "id": "OmniGeometry/china_team_selection_test_69",
+      "tag": "OmniGeometry",
+      "subcategory": "china_team_selection_test",
+      "difficulty": 8.0,
+      "informal": "Let the intersections of $\\odot O_1$ and $\\odot O_2$ be $A$ and $B$. Point $R$ is on arc $AB$ of $\\odot O_1$ and $T$ is on arc $AB$ on $\\odot O_2$. $AR$ and $BR$ meet $\\odot O_2$ at $C$ and $D$; $AT$ and $BT$ meet $\\odot O_1$ at $Q$ and $P$. If $PR$ and $TD$ meet at $E$ and $QR$ and $TC$ meet at $F$, then prove: $AE \\cdot BT \\cdot BR = BF \\cdot AT \\cdot AR$.\nProve that the answer/conclusion is: AE \\cdot BT \\cdot BR = BF \\cdot AT \\cdot AR"
+    },
+    {
+      "id": "OmniGeometry/usa_team_selection_test_for_imo_2",
+      "tag": "OmniGeometry",
+      "subcategory": "usa_team_selection_test_for_imo",
+      "difficulty": 8.0,
+      "informal": "Points $A$, $V_1$, $V_2$, $B$, $U_2$, $U_1$ lie fixed on a circle $\\Gamma$, in that order, and such that $BU_2 > AU_1 > BV_2 > AV_1$.\n\nLet $X$ be a variable point on the arc $V_1 V_2$ of $\\Gamma$ not containing $A$ or $B$.  Line $XA$ meets line $U_1 V_1$ at $C$, while line $XB$ meets line $U_2 V_2$ at $D$.  Let $O$ and $\\rho$ denote the circumcenter and circumradius of $\\triangle XCD$, respectively.\n\nProve there exists a fixed point $K$ and a real number $c$, independent of $X$, for which $OK^2 - \\rho^2 = c$ always holds regardless of the choice of $X$.\nProve that the answer/conclusion is: K \\text{ is the intersection of } AB' \\text{ and } BA', \\text{ and } c \\text{ is a constant}"
+    },
+    {
+      "id": "OmniGeometry/china_team_selection_test_9",
+      "tag": "OmniGeometry",
+      "subcategory": "china_team_selection_test",
+      "difficulty": 8.25,
+      "informal": "Let triangle$ABC(AB<AC)$ with incenter $I$ circumscribed in $\\odot O$. Let $M,N$ be midpoint of arc $\\widehat{BAC}$ and $\\widehat{BC}$, respectively. $D$ lies on $\\odot O$ so that $AD//BC$, and $E$ is tangency point of $A$-excircle of $\\bigtriangleup ABC$. Point $F$ is in $\\bigtriangleup ABC$ so that $FI//BC$ and $\\angle BAF=\\angle EAC$. Extend $NF$ to meet $\\odot O$ at $G$, and extend $AG$ to meet line $IF$ at L. Let line $AF$ and $DI$ meet at $K$. Proof that $ML\\bot NK$.\nProve that the answer/conclusion is: \\text{ML} \\perp \\text{NK}"
+    }
+  ]
+}

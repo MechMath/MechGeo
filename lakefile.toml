@@ -1,0 +1,26 @@
+name = "MechGeo"
+version = "0.1.0"
+defaultTargets = ["GeoTheorem", "GeoIR", "GeoCert"]
+
+# DSLean provides the `external` syntax used by the GeoIR translation table
+# and pulls Mathlib in transitively.
+[[require]]
+name = "DSLean"
+git = "https://github.com/tsuki8/DSLean.git"
+rev = "eeac9875f52abc67efcb7e1641097d7a962d2b46"
+
+# The coordinate-geometry support library retained from GeoFormalizer.
+[[lean_lib]]
+name = "GeoTheorem"
+globs = ["GeoTheorem", "GeoTheorem.+"]
+
+# The reorganized repository moved and renamed GeoDSL to GeoIR.  Register its
+# actual source root so generated files can import `GeoIR.IR.GeoIR`.
+[[lean_lib]]
+name = "GeoIR"
+srcDir = "GeoFormalizer"
+globs = ["GeoIR.IR.GeoIR", "GeoIR.IR.Examples"]
+
+[[lean_lib]]
+name = "GeoCert"
+globs = ["GeoCert.+"]

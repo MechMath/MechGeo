@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+results/*
+!results/README.md
+work/
+*.log
+*.xlsx
+auth.json
+.credentials.json
+.env
+/.lake/
